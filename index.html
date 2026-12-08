@@ -89,7 +89,10 @@ main{max-width:none;margin:0;padding:8px}
 .prevTopo .fer{flex:0 0 auto;min-height:38px}
 .prevCorpo{flex:1;min-height:0;overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}
 .prevCorpo img{display:block;width:100%;max-width:760px;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px rgba(2,6,23,.25)}
-.prevBase{display:flex;gap:8px;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #cbd5e1}
+.prevBase{display:flex;gap:8px;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #cbd5e1}.ckItem{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.ckItem input{font:inherit;font-size:16px;padding:8px;border:1px solid #cbd5e1;border-radius:10px;min-width:0;background:#fff}
+.ckItem .n{flex:1 1 auto}.ckItem .v{width:92px;flex:none;text-align:right}
+.ckItem .fer{flex:none;width:38px;min-height:40px;padding:0}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:90;max-width:92vw;text-align:center}
 #relatorio{display:none}
 @media print{
@@ -164,7 +167,20 @@ main{max-width:none;margin:0;padding:8px}
       <label>Técnico responsável<input id="dTecnico" type="text"></label>
       <label>Data<input id="dData" type="date"></label>
       <label>Observações<textarea id="dObs" rows="4" placeholder="Anotações de campo..."></textarea></label>
-    </div>
+   </div>
+   <details class="bloco" open><summary>📋 Checklist de medidas (mm)</summary>
+  <div class="toolbar" style="margin-top:10px">
+    <select id="ckModelo" class="fer" style="flex:2 1 160px"></select>
+    <button class="fer destaque" id="ckAplicar">➕ Usar modelo</button>
+  </div>
+  <p class="dica" id="ckResumo" style="margin:4px 2px 8px"></p>
+  <div id="ckLista"></div>
+  <div class="toolbar">
+    <button class="fer" id="ckAdd">➕ Item</button>
+    <button class="fer" id="ckSalvarModelo">💾 Salvar como modelo</button>
+    <button class="fer perigo" id="ckLimpar" aria-label="Limpar checklist">🗑️</button>
+  </div>
+</details>
   </section>
 
   <!-- RELATÓRIO -->
@@ -179,6 +195,7 @@ main{max-width:none;margin:0;padding:8px}
   <section id="tab-ajuda" hidden>
     <h2 class="titulo">Ajuda</h2>
     <ul class="ajuda">
+     <li>📋 <b>Checklist de medidas:</b> na aba Dados, escolha um modelo (ou crie o seu em <b>Salvar como modelo</b>) e preencha as medidas em mm. Sai no PDF e no CSV.</li>
       <li>🗂️ <b>Registros:</b> cada obra é um registro. Crie, abra, duplique ou exclua na aba Registros; tudo fica salvo neste aparelho.</li>
       <li>🛠️ <b>Ferramentas:</b> toque no botão para abrir o menu — Medida (mm), Linha, Retângulo, Círculo, Livre, Texto, Área, Ângulo, Calibrar, Mover e Borracha, além de cor e espessura.</li>
       <li>📏 <b>Medida:</b> toque e arraste; ao soltar, digite o valor em <b>mm</b> e, se quiser, um <b>nome</b> (ex.: largura da porta). Com a escala calibrada, o valor já vem sugerido (você pode corrigir).</li>
@@ -319,7 +336,7 @@ let toastTimer;
 function toast(msg,ms){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.hidden=true,ms||2600); }
 
 /* ---------- estado do registro aberto ---------- */
-function novoEstado(){ return { v:5, ar:1, dados:{obra:'',local:'',tecnico:'',data:new Date().toISOString().slice(0,10),obs:''}, elementos:[], fotos:[] }; }
+function novoEstado(){ return { v:5, ar:1, dados:{obra:'',local:'',tecnico:'',data:new Date().toISOString().slice(0,10),obs:''}, elementos:[], fotos:[], lista:[] }; }
 let estado = novoEstado(), regId = uid(), indice = [];
 
 /* ---------- persistência: IndexedDB (chave/valor) c/ fallback em localStorage ----------
@@ -377,6 +394,7 @@ async function carregarReg(id){
   await Promise.all(e.fotos.map(async f=>{ if(!f.data) f.data=await banco.get('foto:'+f.id); }));
   e.fotos=e.fotos.filter(f=>f.data); e.fotos.forEach(f=>{ if(!f.elementos) f.elementos=[]; });
   if(m.ar&&m.ar!==1) e.arFixo=1;
+ e.lista=Array.isArray(m.lista)?m.lista:[];
   return e;
 }
 
@@ -1097,11 +1115,62 @@ for(const [id,k] of Object.entries(campos)){
 }
 function pintaDados(){ for(const [id,k] of Object.entries(campos)) $(id).value=estado.dados[k]||''; }
 function atualizarMarca(){ $('subMarca').textContent=estado.dados.obra||'registro técnico de campo'; }
-
+/* ---------- checklist de medidas (modelos) ---------- */
+const MODELOS={
+ 'Armário de cozinha':['Largura do vão','Altura do vão','Profundidade','Altura do piso ao tampo','Pé-direito','Largura da janela','Distância entre tomadas'],
+ 'Guarda-roupa':['Largura da parede','Altura (piso ao teto)','Profundidade','Altura do rodapé','Largura da porta do quarto','Posição de tomadas/interruptores'],
+ 'Painel de TV':['Largura da parede','Altura da parede','Largura da TV','Altura da TV','Altura do centro da TV ao piso','Altura da tomada'],
+ 'Bancada / Pia':['Comprimento','Profundidade','Altura','Largura da cuba','Distância da torneira à parede'],
+ 'Porta / Batente':['Largura do vão','Altura do vão','Espessura da parede','Largura do batente']
+};
+let modelosUser={};
+async function carregarModelos(){ modelosUser=(await banco.get('modelos'))||{}; montarModelos(); }
+function montarModelos(){
+  const s=$('ckModelo'); s.innerHTML='';
+  const mk=(txt,val)=>{ const o=document.createElement('option'); o.value=val; o.textContent=txt; s.appendChild(o); };
+  Object.keys(MODELOS).forEach(n=>mk(n,'b:'+n));
+  Object.keys(modelosUser).forEach(n=>mk('⭐ '+n,'u:'+n));
+}
+function nomesDoModelo(v){ return v.startsWith('b:')?MODELOS[v.slice(2)]:modelosUser[v.slice(2)]; }
+function renderCk(){
+  const box=$('ckLista'); box.innerHTML='';
+  const l=estado.lista||(estado.lista=[]);
+  l.forEach(it=>{
+    const d=document.createElement('div'); d.className='ckItem';
+    const n=document.createElement('input'); n.className='n'; n.placeholder='Item'; n.value=it.nome||'';
+    n.addEventListener('input',()=>{ it.nome=n.value; salvarDepois(); });
+    const v=document.createElement('input'); v.className='v'; v.placeholder='mm'; v.setAttribute('inputmode','decimal'); v.value=it.mm||'';
+    v.addEventListener('input',()=>{ it.mm=v.value.replace(/[^\d,.]/g,''); resumoCk(); salvarDepois(); });
+    const x=document.createElement('button'); x.className='fer perigo'; x.textContent='✕'; x.setAttribute('aria-label','Remover item');
+    x.addEventListener('click',()=>{ estado.lista=estado.lista.filter(q=>q!==it); renderCk(); salvarDepois(); });
+    d.append(n,v,x); box.appendChild(d);
+  });
+  resumoCk();
+}
+function resumoCk(){
+  const l=estado.lista||[], ok=l.filter(i=>i.mm).length;
+  $('ckResumo').textContent=l.length?ok+' de '+l.length+' medidas preenchidas.':'Escolha um modelo e toque em Usar modelo, ou adicione itens.';
+}
+$('ckAplicar').addEventListener('click',()=>{
+  const nomes=nomesDoModelo($('ckModelo').value); if(!nomes) return;
+  const l=estado.lista||(estado.lista=[]);
+  nomes.forEach(nm=>l.push({id:uid(),nome:nm,mm:''}));
+  renderCk(); salvarDepois();
+});
+$('ckAdd').addEventListener('click',()=>{ (estado.lista||(estado.lista=[])).push({id:uid(),nome:'',mm:''}); renderCk(); salvarDepois(); });
+$('ckLimpar').addEventListener('click',()=>{ if((estado.lista||[]).length&&confirm('Limpar todo o checklist deste registro?')){ estado.lista=[]; renderCk(); salvarDepois(); } });
+$('ckSalvarModelo').addEventListener('click',async()=>{
+  const nomes=(estado.lista||[]).map(i=>i.nome.trim()).filter(Boolean);
+  if(!nomes.length){ toast('Adicione itens com nome primeiro.'); return; }
+  const nm=(prompt('Nome do modelo:')||'').trim().slice(0,40); if(!nm) return;
+  modelosUser[nm]=nomes;
+  try{ await banco.tx([['modelos',modelosUser]],[]); montarModelos(); $('ckModelo').value='u:'+nm; toast('Modelo "'+nm+'" salvo.'); }
+  catch(e){ toast('⚠️ Não foi possível salvar o modelo.'); }
+});
 /* ---------- registros (várias obras) ---------- */
 function aplicarEstado(){
   pCroqui.zerar(); pCroqui.z=1; pCroqui.ox=0; pCroqui.oy=0;
-  pintaDados(); renderFotos(); atualizarMarca(); renderLista();
+  pintaDados();renderCk(); renderFotos(); atualizarMarca(); renderLista();
   if(!$('tab-croqui').hidden) ajustarCroqui(); else pCroqui.redesenhar();
 }
 async function abrirReg(id,semSalvar){
@@ -1230,6 +1299,14 @@ async function montarPaginas(){
       y+=8;
     }
   }
+ const lk=(estado.lista||[]).filter(i=>i.nome);
+if(lk.length){
+  if(y>PH-PM-90){ c=nova(); y=PM+10; }
+  txt(c,'Checklist de medidas',PM,y,{f:11,b:1}); y+=15;
+  lk.forEach(i=>{ if(y>PH-PM-70){ c=nova(); y=PM+10; }
+    txt(c,i.nome,PM,y,{f:10}); txt(c,i.mm?fmtMM(i.mm)+' mm':'—',PM+320,y,{f:10,b:1}); y+=12.5; });
+  y+=8;
+}
   /* observações (quebra de página se for longa) */
   if(d.obs){
     if(y>PH-PM-90){ c=nova(); y=PM+10; }
@@ -1369,6 +1446,7 @@ $('btnCSV').addEventListener('click',async()=>{
       else if(e.tipo==='area'&&m){ a++; L.push([orig,'A'+a+' área','',fmtMM(+(areaU(e.pontos,ar)*m*m/1e6).toFixed(3)),'m²']); L.push([orig,'A'+a+' perímetro','',String(Math.round(perU(e.pontos,ar)*m)),'mm']); }
     }); };
   add('Croqui',estado.elementos,estado.ar||1);
+ (estado.lista||[]).forEach(i=>{ if(i.nome) L.push(['Checklist','',i.nome,i.mm?fmtMM(i.mm):'','mm']); });
   for(let i=0;i<estado.fotos.length;i++){ const f=estado.fotos[i]; if(!(f.elementos||[]).length) continue;
     let im=null; try{ im=await carregarImg(f.data); }catch(e){}
     add('Foto '+(i+1),f.elementos,im?im.naturalWidth/im.naturalHeight:1); }
@@ -1410,6 +1488,7 @@ function sanearBackup(o){
   e.dados={obra:s(d.obra,200),local:s(d.local,200),tecnico:s(d.tecnico,200),data:/^\d{4}-\d{2}-\d{2}$/.test(d.data||'')?d.data:e.dados.data,obs:s(d.obs,5000)};
   e.ar=num(o.ar,1)>0.2&&num(o.ar,1)<5?num(o.ar,1):1; if(e.ar!==1) e.arFixo=1;
   e.elementos=sanElementos(o.elementos);
+ e.lista=(Array.isArray(o.lista)?o.lista:[]).slice(0,200).map(i=>({id:uid(),nome:String(i&&i.nome||'').slice(0,80),mm:/^\d+([.,]\d+)?$/.test(String(i&&i.mm||''))?String(i.mm):''}));
   let descartadas=0;
   o.fotos.slice(0,300).forEach(f=>{
     if(!f||typeof f.data!=='string'||f.data.length>25e6||!IMG_OK.test(f.data)){ descartadas++; return; }
@@ -1457,6 +1536,7 @@ async function migrarLegado(){
 }
 async function iniciar(){
   await banco.abrir();
+  await carregarModelos();
   indice=(await banco.get('idx'))||[];
   if(!indice.length) await migrarLegado();
   let id=await banco.get('ultimo');
