@@ -103,9 +103,26 @@ main{max-width:none;margin:0;padding:8px}
  #relatorio img{display:block;width:100%;break-after:page}
  #relatorio img:last-child{break-after:auto}
 }
+/* ativação por chave */
+#ativacao{position:fixed;inset:0;z-index:9999;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px}
+#ativacao[hidden]{display:none}
+.cartao-ativ{background:#fff;color:#0f172a;border-radius:14px;padding:24px;max-width:380px;width:100%}
+.cartao-ativ h2{margin:0 0 8px;font-size:20px}
+.cartao-ativ p{margin:6px 0;font-size:14px}
+.cartao-ativ input{width:100%;font-size:18px;padding:12px;letter-spacing:1px;text-transform:uppercase;border:1px solid #cbd5e1;border-radius:8px;margin:10px 0;box-sizing:border-box}
+.cartao-ativ button{width:100%;padding:12px;font-size:16px}
 </style>
 </head>
 <body>
+<div id="ativacao" hidden>
+  <div class="cartao-ativ">
+    <h2>📐 Ativar METRIA</h2>
+    <p>Digite a chave de ativação que você recebeu na compra. Basta fazer isso uma vez neste aparelho.</p>
+    <input id="chaveAtiv" placeholder="METRIA-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button id="btnAtivar" class="fer destaque">Ativar</button>
+    <p id="msgAtiv" role="alert"></p>
+  </div>
+</div>
 
 <header class="topo">
   <div class="marca">📐 METRIA<span class="sub" id="subMarca">registro técnico de campo</span></div>
@@ -1556,7 +1573,36 @@ async function lembreteBackup(){
   const dias=Math.floor((Date.now()-b)/864e5);
   if(dias>=7&&indice.length) setTimeout(()=>toast('💾 Faz '+dias+' dias sem backup. Vá em Ajuda → Backup e exporte.',6000),1500);
 }
-iniciar().then(lembreteBackup);
+/* ---------- ativação por chave (uma vez por aparelho) ---------- */
+/* Só ficam no app os SHA-256 das chaves válidas. Gere a lista com gerar_chaves.py. */
+const CHAVES_VALIDAS = [];
+const LIC_KEY = 'metria_lic';
+async function hashChave(txt){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(txt).trim().toUpperCase()));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function licencaSalva(){ try{ return localStorage.getItem(LIC_KEY)||''; }catch(e){ return ''; } }
+function liberarApp(){ $('ativacao').hidden=true; iniciar().then(lembreteBackup); }
+function mostrarAtivacao(){
+  $('ativacao').hidden=false;
+  const inp=$('chaveAtiv'), msg=$('msgAtiv');
+  const tentar=async()=>{
+    msg.textContent='';
+    if(!inp.value.trim()){ msg.textContent='Digite a chave.'; return; }
+    const h=await hashChave(inp.value);
+    if(!CHAVES_VALIDAS.includes(h)){ msg.textContent='Chave inválida. Confira e tente de novo.'; return; }
+    try{ localStorage.setItem(LIC_KEY,h); }catch(e){ msg.textContent='Não consegui guardar a ativação neste aparelho.'; return; }
+    liberarApp();
+  };
+  $('btnAtivar').onclick=tentar;
+  inp.onkeydown=e=>{ if(e.key==='Enter') tentar(); };
+  setTimeout(()=>inp.focus(),50);
+}
+(async()=>{
+  if(CHAVES_VALIDAS.includes(licencaSalva())){ liberarApp(); return; }
+  mostrarAtivacao();
+  if(!(window.crypto&&crypto.subtle)) $('msgAtiv').textContent='Abra o METRIA pelo endereço https (GitHub Pages) para ativar.';
+})();
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const tinhaSW=!!navigator.serviceWorker.controller; let recarregando=false;
