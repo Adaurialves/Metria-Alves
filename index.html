@@ -1575,7 +1575,7 @@ async function lembreteBackup(){
 }
 /* ---------- ativação por chave (uma vez por aparelho) ---------- */
 /* Só ficam no app os SHA-256 das chaves válidas. Gere a lista com gerar_chaves.py. */
-const CHAVES_VALIDAS = [];
+const CHAVES_VALIDAS = ['877c02088068c89c8c8eec9200befbd3d6fb534f54d621786bd7c232d5ad7304'];
 const LIC_KEY = 'metria_lic';
 async function hashChave(txt){
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(txt).trim().toUpperCase()));
