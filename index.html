@@ -1665,7 +1665,7 @@ async function lembreteBackup(){
 /* ---------- licença: 1 chave = 1 aparelho (confirmada no servidor) ---------- */
 /* O servidor (worker.js) decide se a chave vale. O app guarda só a chave, o código deste
    aparelho e a data da última confirmação. Sem internet, a licença vale por 30 dias. */
-const ATIVACAO_URL = 'https://SEU-SERVICO.SEU-USUARIO.workers.dev'; /* troque pelo endereço publicado do Worker */
+const ATIVACAO_URL = 'https://winter-pond-fbfe.dau-alves19.workers.dev'; /* servidor de licenças (Cloudflare) */
 const LIC_KEY = 'metria_lic', DEV_KEY = 'metria_dev';
 const DIAS_SEM_CONEXAO = 30;
 const normChave = s => String(s==null?'':s).trim().toUpperCase();
