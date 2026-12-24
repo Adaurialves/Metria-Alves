@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="METRIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Registro Técnico de Campo Por Adauri Alves</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -214,17 +218,18 @@ main{max-width:none;margin:0;padding:8px}
   <section id="tab-ajuda" hidden>
     <h2 class="titulo">Ajuda</h2>
     <ul class="ajuda">
-     <li>📋 <b>Checklist de medidas:</b> na aba Dados, escolha um modelo (ou crie o seu em <b>Salvar como modelo</b>) e preencha as medidas em mm. Sai no PDF e no CSV.</li>
-      <li>🗂️ <b>Registros:</b> cada obra é um registro. Crie, abra, duplique ou exclua na aba Registros; tudo fica salvo neste aparelho.</li>
-      <li>🛠️ <b>Ferramentas:</b> toque no botão para abrir o menu — Medida (mm), Linha, Retângulo, Círculo, Livre, Texto, Área, Ângulo, Calibrar, Mover e Borracha, além de cor e espessura.</li>
+      <li>🗂️ <b>Projetos (Registros):</b> cada obra é um projeto. Crie, abra, renomeie, duplique ou exclua na aba Registros. Tudo fica salvo automaticamente neste aparelho; o botão <b>💾 Salvar</b> confirma. Para trocar de projeto de qualquer aba, toque no nome da obra no topo.</li>
+      <li>📋 <b>Checklist de medidas:</b> na aba Dados, escolha um modelo (ou crie o seu em <b>Salvar como modelo</b>) e preencha as medidas em mm. Sai no PDF e no CSV.</li>
+      <li>🛠️ <b>Ferramentas:</b> toque no botão para abrir o menu, com cor e espessura. Estão lá: Medida (mm), Calibrar, Linha, Retângulo, Círculo, Livre, Área, Ângulo, Texto, Mover / editar, Borracha e, nas fotos, Perspectiva.</li>
+      <li>🚪 <b>Portas, janelas e símbolos:</b> Porta, Janela, Registro de água (⋈), Desenho de pedra, Oval e Sifão. Todos são criados arrastando do ponto inicial até o final. Na porta, arraste no sentido contrário para inverter o lado da abertura. No registro, o centro é onde você começa e a borda é onde solta. Porta, janela, oval e pedra mostram as medidas em mm quando a escala está calibrada.</li>
       <li>📏 <b>Medida:</b> toque e arraste; ao soltar, digite o valor em <b>mm</b> e, se quiser, um <b>nome</b> (ex.: largura da porta). Com a escala calibrada, o valor já vem sugerido (você pode corrigir).</li>
-      <li>🎯 <b>Calibrar:</b> arraste sobre algo de medida conhecida (uma trena, uma porta) e digite o comprimento real em mm. Depois disso medidas, retângulos, círculos e áreas saem calculados. Vale a última referência; para recalibrar, faça outra.</li>
+      <li>🎯 <b>Calibrar:</b> arraste sobre algo de medida conhecida (uma trena, uma porta) e digite o comprimento real em mm. Depois disso, medidas, retângulos, círculos, ovais e áreas saem calculados. Vale a última referência; para recalibrar, faça outra.</li>
       <li>▦ <b>Área:</b> toque os cantos um a um e feche tocando no primeiro ponto. Mostra a área em m² e o perímetro em mm (precisa de escala).</li>
       <li>∠ <b>Ângulo:</b> toque 3 pontos: uma ponta, o vértice e a outra ponta. O ângulo aparece em graus.</li>
       <li>✋ <b>Mover / editar:</b> arraste um item para movê-lo; toque numa medida, referência ou texto para corrigir o valor.</li>
       <li>🔍 <b>Zoom:</b> use dois dedos para aproximar e arrastar o desenho. Em Ferramentas, <b>Zoom 1×</b> volta ao normal.</li>
       <li>📐 <b>Travar 0°/90°:</b> em Ferramentas, deixa medidas e linhas só na horizontal ou vertical (desligado por padrão).</li>
-      <li>🧽 <b>Borracha:</b> toque sobre um traço, medida ou texto para apagá-lo (dá para desfazer).</li>
+      <li>🧽 <b>Borracha:</b> toque sobre um traço, medida, texto ou forma para apagá-lo (dá para desfazer).</li>
       <li>↩️ ↪️ <b>Desfazer / Refazer</b> funcionam para qualquer ação, inclusive apagar.</li>
       <li>🔍 <b>Lupa:</b> ao tocar para desenhar, uma bola de aumento mostra o ponto do toque.</li>
       <li>📷 <b>Fotos:</b> em <b>Câmera</b> você tira várias fotos seguidas; toque em <b>Concluir</b> ao terminar. <b>Galeria</b> importa várias de uma vez.</li>
@@ -234,9 +239,10 @@ main{max-width:none;margin:0;padding:8px}
       <li>🧲 <b>Ímã:</b> ao desenhar, o ponto gruda nas pontas e cantos de itens já existentes.</li>
       <li>🔵 <b>Alças:</b> em <b>Mover / editar</b>, arraste as bolinhas das pontas para ajustar uma medida, linha, ângulo ou área. Medida em vermelho com ⚠ difere mais de 10% da escala calibrada.</li>
       <li>🧭 <b>Perspectiva (só nas fotos):</b> toque os 4 cantos de um retângulo conhecido (porta, chapa), digite largura e altura reais em mm. A foto é corrigida e a escala já fica calibrada.</li>
-      <li>📊 <b>CSV:</b> em Relatório, exporta todas as medidas para planilha.</li>
+      <li>📊 <b>CSV:</b> em Relatório, exporta as medidas de cotas, áreas, ângulos e checklist para planilha. As formas desenhadas (porta, janela etc.) ainda não entram na planilha.</li>
       <li>💾 Tudo é salvo automaticamente neste aparelho. Exporte backup de vez em quando (Backup → Exportar todos).</li>
     </ul>
+    <p class="dica" id="licStatus"></p>
     <details class="bloco"><summary>💾 Backup do registro</summary>
       <div class="toolbar" style="margin-top:10px">
         <button class="fer" id="btnExportar">⬇️ Exportar (.json)</button>
@@ -1656,36 +1662,100 @@ async function lembreteBackup(){
   const dias=Math.floor((Date.now()-b)/864e5);
   if(dias>=7&&indice.length) setTimeout(()=>toast('💾 Faz '+dias+' dias sem backup. Vá em Ajuda → Backup e exporte.',6000),1500);
 }
-/* ---------- ativação por chave (uma vez por aparelho) ---------- */
-/* Só ficam no app os SHA-256 das chaves válidas. Gere a lista com gerar_chaves.py. */
-const CHAVES_VALIDAS = ['5ddc34c87ff8b5df2b531948d46560efabc359fa8c28a56ae00c1b0df840a53e','33226c32cae7637d6245898c1aeede44ad135d46c88ec944e52bac86834e2119','cb658e49e184d9a2e4ed76e24061f2b1d3abf3b3f2bee35b059b45eea8abf304','31a8a6e9d013b78002380ef358f117a66ee1d9968608bf0a44178198289289d7','8cf7daaf2c78ce123e0440cba14a52e8513ae0fffce9f7988d6c2003ddb4467d','73f33c4112dd5e3dabb005cc1086f44031b5d41556c5a6f216a4f3dca3add212','2e19e8414bf50e0e8b675c3ce90965dae7129db847213190ab02e3647e3c91f1','ec90dff923246846d4a75b7f02b2263fc550f491b97286395c8f865768c82a3e','df08bbd6d7e24b46b870627d055ac455f9f8e624b51f5431db060e1a01c0942c','823a7257f2fdeed3a6ae2bbdfd907cae43808a9eaf2273447b5e18cd68bdf2c9','03f747d3031adc7ec0e87f1753a048b62ff5329f98aba186f33725362749e872','d04730ebbcd466fdab6c068b9fc12cb0800ab1eb967f26452ded15327bc225aa','4f9bfbc106a6d7f018a5a9bd0f26676e8f991fb233015cb895f9efd3d7a6477c','80bef042f63c12a402a5c36c9aa565a02a1bf21842f64ce53a9c4713bad326b1','ddd796174d341e4c8d1777f502cccf4a22ec0eef4e98202d501f6ea8490241e5','d7cffa12f4db01f741a08480d4ba5a516fbde705830b38c5097c921dd9ea677e','6db7bc772789c922c3247b0d0a7b4aadb1a98634f48a6573eadea27ac4ac3a90','63239363f6ecf4f291f907895d8b20730e5f265848af4a4786324e4b091e81b6','79f64b5452fe15dbbe0220d17d81733a6af438d8e1407402bde03db10db82f98','46199da5f65a3476b7f2cfbe37eea73bf27247c34adfcbfb61533d222f6ee56a','0d1b998ebbbdbf683c1606d889e4d3e94ed3f3e350dac0a12f6d3144ff169e30','21f1ca63a0bd59973c8f064e48f7d9c67d00da65a3c017861cc63c65156b482b','1c28ea7de64f207d74ec579a393dc4e2e555f40cc983310c013da39b21c16582','c7969dd2034358bd9a324aa4c6f84ca4944a05b0c466756f8f0ba499e035b37a','bf95876e9a0fd57f19cc16a4a89007c3b39a3e702f7aa0fff4df438aab9cc7b8','8dee14f691c45974a7d66052fe06ad6f261ca52038107e1a4d2d7365733787b4','82604e7c955ad801b2fdfdf5e1e888522905087a1fa4c1386e9b109a77111b21','0eeba4ea63bdb2f5366054feb9e0c68915ba22ab085c575adfe5059d6f3c3b09','2d0e50f80fc4092952f344569b449330efbe3be79a3b837e996a48f9a14fa703','1cb04a5ce47d033283dfc103a580b0f69337d00e893a804d3e624a18a1ef7472','86302ddb956e5736512e5fa07674256234028a939334f71cbd1252a1d3d1a530','b1fe2ebefc7c80088c462147780f2cafbf277f59f7d5a1e264da9294490bd9aa','3d1ba6aaf80288cd4b4975f7bd85939ec1852bd4decd7b67dfdbc6f9a8deb22f','dfd65952b6ebf256e2ff199c3d48755b763f54919cd9b679d785bf7038992c9a','71e9793265fdb65a2533c41c5579dcb8014936df0e515762b7a446be4d3af16f','bb7e00d2c862de29cd021f897454dadc7ef6c9ddc0d9b4733d3a8c1e98b57b7c','a8ca7e7f70192441700acd2d3910aa495f488c48b721d589ec4adc79a0209d58','0fd7693dfab04bf53ebb4b06954d77eb1567eda93bbde46aea7c11a975319393','2de2741bb531af80efe2b0e3fb2656c2cb4a8f3296e2e285c0f6ad50f7d17413','306c706189a44a4876b2abecd99b17e78594d2688753743d542243e1fb438ee8','d8ae94a761945b6379713a6e6dd8a43f4bdd61be7f51fd43212f70b3e9dcc488','ad4aaa462b942b684b9fac46631ba3b946b0a406d31359a05420250f3604045e','366771d6d7496adcc95845281654b32c67f98853e38dff29234f9faf6e82dd90','798d0e8b5674c4d24110b115083080bc8e72652335f739a729ad23bf1b33007e','c3a94a9d48cc091b1934d2ccbbf52b4aa2257b79c7dec2737ac275567052d4f5','f8a2825922c5b676c013bdf05ee0a31ddbce89b5f99806fab836dbf6fdd9ab72','e285636c544187333d6519ee0e7190de3555fdf45a9d0f4846281cbe0475dd6c','3368052dcc8b4b3aac33f1079000b15f43c58965ed504024f82ff63d6298acb8','cebbdfbcbb4f5e40e146fd6520e1a92646e12254e3a55eb02fc20621974d0cbc','74cd47d5efd30ebeda501a78d0c627cf81fcc6e08eb0c0c8f7f2c6170b10c093'];
-const LIC_KEY = 'metria_lic';
-async function hashChave(txt){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(txt).trim().toUpperCase()));
-  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+/* ---------- licença: 1 chave = 1 aparelho (confirmada no servidor) ---------- */
+/* O servidor (worker.js) decide se a chave vale. O app guarda só a chave, o código deste
+   aparelho e a data da última confirmação. Sem internet, a licença vale por 30 dias. */
+const ATIVACAO_URL = 'https://SEU-SERVICO.SEU-USUARIO.workers.dev'; /* troque pelo endereço publicado do Worker */
+const LIC_KEY = 'metria_lic', DEV_KEY = 'metria_dev';
+const DIAS_SEM_CONEXAO = 30;
+const normChave = s => String(s==null?'':s).trim().toUpperCase();
+function aparelhoId(){
+  try{
+    let id=localStorage.getItem(DEV_KEY);
+    if(!id){
+      id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+      localStorage.setItem(DEV_KEY,id);
+    }
+    return id;
+  }catch(e){ return 'sem-armazenamento'; }
 }
-function licencaSalva(){ try{ return localStorage.getItem(LIC_KEY)||''; }catch(e){ return ''; } }
-function liberarApp(){ $('ativacao').hidden=true; iniciar().then(lembreteBackup); }
-function mostrarAtivacao(){
+function licLer(){ try{ return JSON.parse(localStorage.getItem(LIC_KEY)||'null'); }catch(e){ return null; } }
+function licSalvar(l){ try{ localStorage.setItem(LIC_KEY,JSON.stringify(l)); }catch(e){} }
+function licApagar(){ try{ localStorage.removeItem(LIC_KEY); }catch(e){} }
+async function chamarServidor(rota,corpo){
+  /* {ok,motivo,status}; {rede:true} se não houver conexão, o servidor não responder ou der erro */
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),8000);
+  let resp;
+  try{ resp=await fetch(ATIVACAO_URL+rota,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal}); }
+  catch(e){ clearTimeout(t); return {rede:true}; }
+  clearTimeout(t);
+  if(resp.status>=500) return {rede:true};
+  let j={}; try{ j=await resp.json(); }catch(e){}
+  return {ok:resp.ok&&!!j.ok, motivo:j.motivo||'', status:resp.status};
+}
+async function ativarChave(digitada){
+  const chave=normChave(digitada);
+  if(!chave) return {ok:false,motivo:'Digite a chave.'};
+  if(ATIVACAO_URL.includes('SEU-SERVICO')) return {ok:false,motivo:'Servidor de licença ainda não configurado.'};
+  const dispositivo=aparelhoId();
+  const r=await chamarServidor('/ativar',{chave,dispositivo});
+  if(r.rede) return {ok:false,motivo:'Sem conexão. Conecte-se à internet para ativar o METRIA.'};
+  if(!r.ok) return {ok:false,motivo:r.motivo||'Não foi possível ativar.'};
+  const agora=Date.now();
+  licSalvar({chave,dispositivo,ativadaEm:agora,verificadoEm:agora});
+  return {ok:true};
+}
+async function confirmarLicenca(lic){
+  /* 'ok' | 'invalida' | 'offline' */
+  const r=await chamarServidor('/verificar',{chave:lic.chave,dispositivo:aparelhoId()});  /* sempre o código DESTE aparelho */
+  if(r.rede) return 'offline';
+  if(!r.ok) return 'invalida';
+  lic.verificadoEm=Date.now(); licSalvar(lic);
+  return 'ok';
+}
+const MSG_INVALIDA='Esta chave não vale mais neste aparelho. Fale com o suporte.';
+let appAberto=false;
+function liberarApp(){
+  $('ativacao').hidden=true;
+  mostrarStatusLicenca();
+  if(appAberto) return;
+  appAberto=true; iniciar().then(lembreteBackup);
+}
+function mostrarStatusLicenca(){
+  const el=$('licStatus'); if(!el) return;
+  const l=licLer();
+  el.textContent=(l&&l.ativadaEm)
+    ? '🔑 Licença ativada neste aparelho em '+fmtHora(l.ativadaEm)+'. Última confirmação: '+fmtHora(l.verificadoEm)+'. Sem internet, o app funciona por até '+DIAS_SEM_CONEXAO+' dias.'
+    : '🔑 Licença não ativada neste aparelho.';
+}
+function mostrarAtivacao(motivo){
   $('ativacao').hidden=false;
   const inp=$('chaveAtiv'), msg=$('msgAtiv');
+  msg.textContent=motivo||'';
   const tentar=async()=>{
-    msg.textContent='';
-    if(!inp.value.trim()){ msg.textContent='Digite a chave.'; return; }
-    const h=await hashChave(inp.value);
-    if(!CHAVES_VALIDAS.includes(h)){ msg.textContent='Chave inválida. Confira e tente de novo.'; return; }
-    try{ localStorage.setItem(LIC_KEY,inp.value.trim().toUpperCase()); }catch(e){ msg.textContent='Não consegui guardar a ativação neste aparelho.'; return; }
+    msg.textContent='Confirmando a chave…';
+    const r=await ativarChave(inp.value);
+    if(!r.ok){ msg.textContent=r.motivo; return; }
     liberarApp();
   };
   $('btnAtivar').onclick=tentar;
   inp.onkeydown=e=>{ if(e.key==='Enter') tentar(); };
   setTimeout(()=>inp.focus(),50);
 }
+async function confirmarEmSegundoPlano(lic){
+  const st=await confirmarLicenca(lic);
+  if(st==='invalida'){ licApagar(); mostrarAtivacao(MSG_INVALIDA); }
+  else if(st==='ok') mostrarStatusLicenca();
+}
 (async()=>{
-  const guardada=licencaSalva();
-  if(guardada){ try{ if(CHAVES_VALIDAS.includes(await hashChave(guardada))){ liberarApp(); return; } }catch(e){} }
-  mostrarAtivacao();
-  if(!(window.crypto&&crypto.subtle)) $('msgAtiv').textContent='Abra o METRIA pelo endereço https (GitHub Pages) para ativar.';
+  const lic=licLer();
+  if(!lic||!lic.chave){ mostrarAtivacao(); return; }
+  const dias=(Date.now()-(lic.verificadoEm||0))/864e5;
+  if(dias<DIAS_SEM_CONEXAO){ liberarApp(); confirmarEmSegundoPlano(lic); return; }
+  const st=await confirmarLicenca(lic);
+  if(st==='ok') liberarApp();
+  else if(st==='invalida'){ licApagar(); mostrarAtivacao(MSG_INVALIDA); }
+  else mostrarAtivacao('Conecte-se à internet para confirmar a licença.');
 })();
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
