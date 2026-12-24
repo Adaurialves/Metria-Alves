@@ -1,6 +1,6 @@
 /* METRIA — troque o número da versão a cada publicação para o app avisar "Nova versão" */
-const V='metria-v9';
-const ARQ=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='metria-v13';
+const ARQ=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','icon-180.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(V).then(c=>Promise.allSettled(ARQ.map(a=>c.add(a))))); });
 self.addEventListener('message',e=>{ if(e.data==='SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
