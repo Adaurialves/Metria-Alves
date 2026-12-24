@@ -452,6 +452,60 @@ function etiqueta(c,txt,mx,my,k,cor){
   c.fillStyle=cor; c.textAlign='center'; c.textBaseline='middle';
   c.fillText(txt,mx,my); c.textAlign='start'; c.textBaseline='alphabetic';
 }
+/* ---------- formas e símbolos: porta, janela, registro, sifão, oval e pedra ---------- */
+/* todos são criados arrastando de A até B. Porta: a folha abre do lado do arraste (arraste ao contrário para inverter). */
+function desenhaForma(c,el,P,k,esc){
+  const cor=el.cor||TINTA, esp=(el.esp||2.5)*k;
+  const a=P(el.a), b=P(el.b);
+  const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1;
+  const ux=dx/L, uy=dy/L, nx=-uy, ny=ux;            /* u: direção A→B · n: perpendicular (u girado 90°) */
+  const tem=!!(esc&&esc.mmU);
+  const mm=tem ? U(el.a,el.b,esc.ar)*esc.mmU : 0;
+  const rotulo=(txt,x,y)=>etiqueta(c,txt,x,y,k*.9,cor);
+  c.strokeStyle=cor; c.fillStyle='#fff'; c.lineWidth=esp;
+  if(el.tipo==='porta'){
+    /* vão = A→B; folha articulada em A que abre num arco de 90° */
+    const fx=a.x+nx*L, fy=a.y+ny*L, t0=Math.atan2(uy,ux);
+    c.lineWidth=Math.max(1,esp*.6); c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke();
+    c.lineWidth=esp; c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(fx,fy); c.stroke();
+    c.lineWidth=Math.max(1,esp*.6); c.setLineDash([5*k,4*k]);
+    c.beginPath(); c.arc(a.x,a.y,L,t0,t0+Math.PI/2,false); c.stroke(); c.setLineDash([]);
+    rotulo('Porta'+(tem?' · '+Math.round(mm)+' mm':''),(a.x+b.x)/2-nx*18*k,(a.y+b.y)/2-ny*18*k);
+  } else if(el.tipo==='janela'){
+    /* caixilho em retângulo com a linha do vidro no meio */
+    const t=8*k, ox=nx*t/2, oy=ny*t/2;
+    c.lineWidth=Math.max(1,esp*.8); c.beginPath();
+    c.moveTo(a.x+ox,a.y+oy); c.lineTo(b.x+ox,b.y+oy); c.lineTo(b.x-ox,b.y-oy); c.lineTo(a.x-ox,a.y-oy); c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke();
+    rotulo('Janela'+(tem?' · '+Math.round(mm)+' mm':''),(a.x+b.x)/2-nx*(t+12*k),(a.y+b.y)/2-ny*(t+12*k));
+  } else if(el.tipo==='registro'){
+    /* registro de água: ⋈ (dois triângulos pela ponta, no centro) com haste. A = centro, B = borda */
+    const s=L, at=(al,ac)=>({x:a.x+ux*al+nx*ac, y:a.y+uy*al+ny*ac});
+    const tri=(p1,p2,p3)=>{ c.beginPath(); c.moveTo(p1.x,p1.y); c.lineTo(p2.x,p2.y); c.lineTo(p3.x,p3.y); c.closePath(); c.fill(); c.stroke(); };
+    tri(at(0,0),at(-s,s/2),at(-s,-s/2)); tri(at(0,0),at(s,s/2),at(s,-s/2));
+    const haste=at(0,s*.9); c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(haste.x,haste.y); c.stroke();
+  } else if(el.tipo==='sifao'){
+    /* sifão (ramal em U): desce de um lado, faz a curva e sobe do outro */
+    const W=Math.abs(b.x-a.x), r=Math.max(W/2,4*k), mid=(a.x+b.x)/2, top=Math.min(a.y,b.y), fundo=top+Math.max(Math.abs(b.y-a.y),r);
+    c.beginPath(); c.moveTo(mid-r,top); c.lineTo(mid-r,fundo); c.arc(mid,fundo,r,Math.PI,0,true); c.lineTo(mid+r,top); c.stroke();
+  } else if(el.tipo==='oval'){
+    /* elipse inscrita no retângulo A–B */
+    const cx=(a.x+b.x)/2, cy=(a.y+b.y)/2, rx=Math.max(Math.abs(b.x-a.x)/2,.5), ry=Math.max(Math.abs(b.y-a.y)/2,.5);
+    c.beginPath(); c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); c.stroke();
+    if(tem){ const lw=Math.abs(el.b.x-el.a.x)*esc.ar*esc.mmU, lh=Math.abs(el.b.y-el.a.y)*esc.mmU;
+      rotulo(Math.round(lw)+' × '+Math.round(lh)+' mm · '+fmtArea(Math.PI*lw*lh/4),cx,cy); }
+  } else if(el.tipo==='pedra'){
+    /* bancada de pedra: retângulo com hachura de 45° */
+    const x=Math.min(a.x,b.x), y=Math.min(a.y,b.y), w=Math.abs(b.x-a.x), h=Math.abs(b.y-a.y);
+    c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip();
+    c.lineWidth=Math.max(1,esp*.5); c.beginPath();
+    for(let q=-h;q<w;q+=9*k){ c.moveTo(x+q,y+h); c.lineTo(x+q+h,y); }
+    c.stroke(); c.restore();
+    c.lineWidth=esp; c.strokeRect(x,y,w,h);
+    if(tem){ const lw=Math.abs(el.b.x-el.a.x)*esc.ar*esc.mmU, lh=Math.abs(el.b.y-el.a.y)*esc.mmU;
+      rotulo(Math.round(lw)+' × '+Math.round(lh)+' mm · '+fmtArea(lw*lh),(a.x+b.x)/2,(a.y+b.y)/2); }
+  }
+}
 function desenhaEls(c,els,w,h,k,esc){
   const P=p=>({x:p.x*w,y:p.y*h});
   const seg=(a,b)=>{ c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke(); };
@@ -492,6 +546,8 @@ function desenhaEls(c,els,w,h,k,esc){
       c.beginPath(); c.arc(a.x,a.y,r,0,Math.PI*2); c.stroke();
       if(esc&&esc.mmU){ const rm=U(el.a,el.b,esc.ar)*esc.mmU;
         etiqueta(c,'Ø '+Math.round(rm*2)+' mm · '+fmtArea(Math.PI*rm*rm),a.x,a.y,k*.9,el.cor||TINTA); }
+    } else if(FORMAS.includes(el.tipo)){
+      desenhaForma(c,el,P,k,esc);
     } else if(el.tipo==='area'&&el.pontos&&el.pontos.length>2){
       const ps=el.pontos.map(P);
       c.beginPath(); ps.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)); c.closePath();
@@ -523,9 +579,9 @@ function distSeg(p,a,b,w,h){
   return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
 }
 function distEl(el,p,w,h){
-  if(el.tipo==='cota'||el.tipo==='linha'||el.tipo==='ref') return distSeg(p,el.a,el.b,w,h);
+  if(el.tipo==='cota'||el.tipo==='linha'||el.tipo==='ref'||el.tipo==='porta'||el.tipo==='janela'||el.tipo==='registro') return distSeg(p,el.a,el.b,w,h);
   if(el.tipo==='ang') return Math.min(distSeg(p,el.b,el.a,w,h),distSeg(p,el.b,el.c,w,h));
-  if(el.tipo==='ret'){ const A=el.a,B=el.b,c1={x:B.x,y:A.y},c2={x:A.x,y:B.y};
+  if(el.tipo==='ret'||el.tipo==='pedra'||el.tipo==='oval'||el.tipo==='sifao'){ const A=el.a,B=el.b,c1={x:B.x,y:A.y},c2={x:A.x,y:B.y};
     return Math.min(distSeg(p,A,c1,w,h),distSeg(p,c1,B,w,h),distSeg(p,B,c2,w,h),distSeg(p,c2,A,w,h)); }
   if(el.tipo==='circ') return Math.abs(Math.hypot((p.x-el.a.x)*w,(p.y-el.a.y)*h)-Math.hypot((el.b.x-el.a.x)*w,(el.b.y-el.a.y)*h));
   if(el.tipo==='texto'){ const t=el.tam||1; let m=1e9; String(el.txt||'').split('\n').forEach((l,i)=>{ const L=l.length*8*t/w, y=el.p.y-5*t/h+i*18*t/h; m=Math.min(m,distSeg(p,{x:el.p.x,y},{x:el.p.x+L,y},w,h)); }); return m; }
@@ -535,7 +591,7 @@ function distEl(el,p,w,h){
 }
 
 /* ---------- catálogo de ferramentas ---------- */
-const FERR={medida:['📏','Medida (mm)'],calib:['🎯','Calibrar escala'],linha:['➖','Linha reta'],ret:['⬜','Retângulo'],circ:['⭕','Círculo'],livre:['✏️','Livre'],area:['▦','Área'],angulo:['∠','Ângulo'],texto:['🔤','Texto'],mover:['✋','Mover / editar'],borracha:['🧽','Borracha'],retificar:['🧭','Perspectiva']};
+const FERR={medida:['📏','Medida (mm)'],calib:['🎯','Calibrar escala'],linha:['➖','Linha reta'],ret:['⬜','Retângulo'],circ:['⭕','Círculo'],livre:['✏️','Livre'],area:['▦','Área'],angulo:['∠','Ângulo'],texto:['🔤','Texto'],porta:['🚪','Porta'],janela:['🪟','Janela'],registro:['⋈','Registro de água'],pedra:['▨','Desenho de pedra'],oval:['⬭','Oval'],sifao:['∪','Sifão'],mover:['✋','Mover / editar'],borracha:['🧽','Borracha'],retificar:['🧭','Perspectiva']};
 const CORES=['#111827','#0b57d0','#dc2626','#16a34a','#f59e0b','#7c3aed'];
 const ESPS=[1.5,2.5,4,6];
 function rotuloFerr(P){ const f=FERR[P.ferr]; P.btn.textContent='🛠️ '+f[0]+' '+f[1]; }
@@ -547,8 +603,9 @@ function aplicarMov(el,b,dx,dy){
   if(b.pontos) el.pontos=b.pontos.map(mv);
 }
 const ptsDe=el=>{ const r=[]; if(el.tipo==='texto'||el.tipo==='livre') return r; ['a','b','c'].forEach(k=>{ if(el[k]) r.push({k,q:el[k]}); }); (el.pontos||[]).forEach((q,i)=>r.push({k:'pontos',i,q})); return r; };
-const MAGN=['medida','calib','linha','ret','circ','angulo','area'];
-const DRAG=['medida','calib','linha','ret','circ'];
+const FORMAS=['porta','janela','registro','pedra','oval','sifao'];
+const MAGN=['medida','calib','linha','ret','circ','angulo','area',...FORMAS];
+const DRAG=['medida','calib','linha','ret','circ',...FORMAS];
 function criarPrancha(o){
   const cv=o.canvas, c=cv.getContext('2d'), lupa=o.lupa, lc=o.lupaCanvas.getContext('2d');
   const P={ ferr:'medida', cor:TINTA, esp:2.5, orto:false, z:1, ox:0, oy:0, hist:[], refaz:[], btn:null, dpr:1, w:0, h:0, arr:null, sel:null, seq:[] };
@@ -619,7 +676,8 @@ function criarPrancha(o){
     if(previa){
       const m=previa.tipo==='medida'||previa.tipo==='calib', ax=previa.a.x*P.w, ay=previa.a.y*P.h, bx=previa.b.x*P.w, by=previa.b.y*P.h;
       c.save(); c.setLineDash([6/P.z,5/P.z]); c.strokeStyle=previa.tipo==='calib'?VERDE:(m?AZUL:P.cor); c.lineWidth=(m?2:P.esp)/P.z; c.lineCap='round';
-      if(previa.tipo==='ret') c.strokeRect(Math.min(ax,bx),Math.min(ay,by),Math.abs(bx-ax),Math.abs(by-ay));
+      if(previa.tipo==='ret'||previa.tipo==='pedra') c.strokeRect(Math.min(ax,bx),Math.min(ay,by),Math.abs(bx-ax),Math.abs(by-ay));
+      else if(previa.tipo==='oval'){ c.beginPath(); c.ellipse((ax+bx)/2,(ay+by)/2,Math.abs(bx-ax)/2,Math.abs(by-ay)/2,0,0,Math.PI*2); c.stroke(); }
       else if(previa.tipo==='circ'){ c.beginPath(); c.arc(ax,ay,Math.hypot(bx-ax,by-ay),0,Math.PI*2); c.stroke(); }
       else { c.beginPath(); c.moveTo(ax,ay); c.lineTo(bx,by); c.stroke(); }
       c.restore();
@@ -732,7 +790,7 @@ function criarPrancha(o){
       if(!longe) P.redesenhar();
       else if(P.ferr==='calib') pedirValor('calib',{a,b},P);
       else { const m=P.escala(); pedirValor('medida',{a,b},P,m?Math.round(U(a,b,P.ar())*m):null); }
-    } else if(P.ferr==='linha'||P.ferr==='ret'||P.ferr==='circ'){
+    } else if(P.ferr==='linha'||P.ferr==='ret'||P.ferr==='circ'||FORMAS.includes(P.ferr)){
       if(longe) P.add({id:uid(),tipo:P.ferr,a,b,cor:P.cor,esp:P.esp});
       P.redesenhar();
     } else if(P.ferr==='livre'){
@@ -1499,7 +1557,7 @@ $('btnCSV').addEventListener('click',async()=>{
 
 /* sanitização: só entra o que tem formato conhecido; ids novos; fotos só se forem imagens reais */
 const COR_OK=/^#[0-9a-fA-F]{6}$/, IMG_OK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/;
-const TIPOS_OK=['cota','texto','linha','ret','circ','livre','ref','area','ang'];
+const TIPOS_OK=['cota','texto','linha','ret','circ','livre','ref','area','ang',...FORMAS];
 const num=(v,d=0)=>Number.isFinite(+v)?+v:d, nrm=v=>Math.min(1,Math.max(0,num(v)));
 const pt=p=>({x:nrm(p&&p.x),y:nrm(p&&p.y)});
 function sanEl(e){
@@ -1509,7 +1567,7 @@ function sanEl(e){
   const o={id:uid(),tipo:t};
   if(COR_OK.test(e.cor)) o.cor=e.cor;
   if(e.esp!=null) o.esp=Math.min(12,Math.max(.5,num(e.esp,2.5)));
-  if(['cota','linha','ret','circ','ref','ang'].includes(t)){ o.a=pt(e.a); o.b=pt(e.b); }
+  if(['cota','linha','ret','circ','ref','ang',...FORMAS].includes(t)){ o.a=pt(e.a); o.b=pt(e.b); }
   if(t==='ang'){ o.c=pt(e.c); o.deg=Math.min(360,Math.max(0,num(e.deg))); }
   if(t==='cota'||t==='ref'){
     const m=String(e.mm).replace(',','.'); if(!/^\d+(\.\d+)?$/.test(m)||parseFloat(m)<=0) return null;
