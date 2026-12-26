@@ -66,7 +66,9 @@ main{max-width:none;margin:0;padding:8px}
 .gFer .fer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;font-size:12px;padding:4px}
 .gFer .fer span{font-size:24px;line-height:1}
 .rot{font-size:12px;font-weight:700;color:#475569;margin-bottom:-4px}
-.cores,.esps{display:flex;gap:8px}
+.esps{display:flex;gap:8px}
+.cores{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.cores .cor{width:100%;height:auto;aspect-ratio:1/1;max-width:44px;justify-self:center}
 .cor{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;padding:0}
 .cor.ativo{box-shadow:0 0 0 3px #0b57d0}
 .esps .fer{display:flex;align-items:center;justify-content:center;min-height:44px}
@@ -203,11 +205,12 @@ main{max-width:none;margin:0;padding:8px}
     <ul class="ajuda">
       <li>🗂️ <b>Projetos (Registros):</b> cada obra é um projeto. Crie, abra, renomeie, duplique ou exclua na aba Registros. Tudo fica salvo automaticamente neste aparelho; o botão <b>💾 Salvar</b> confirma. Para trocar de projeto de qualquer aba, toque no nome da obra no topo.</li>
       <li>📋 <b>Checklist de medidas:</b> na aba Dados, escolha um modelo (ou crie o seu em <b>Salvar como modelo</b>) e preencha as medidas em mm. Sai no PDF e no CSV.</li>
-      <li>🛠️ <b>Ferramentas:</b> toque no botão para abrir o menu, com cor e espessura. Estão lá: Medida (mm), Calibrar, Linha, Retângulo, Círculo, Livre, Área, Ângulo, Texto, Mover / editar, Borracha e, nas fotos, Perspectiva.</li>
-      <li>🚪 <b>Portas, janelas e símbolos:</b> Porta, Janela, Registro de água (⋈), Desenho de pedra, Oval e Sifão. Todos são criados arrastando do ponto inicial até o final. Na porta, arraste no sentido contrário para inverter o lado da abertura. No registro, o centro é onde você começa e a borda é onde solta. Porta, janela, oval e pedra mostram as medidas em mm quando a escala está calibrada.</li>
+      <li>🛠️ <b>Ferramentas:</b> toque no botão para abrir o menu, com cor e espessura. Estão lá: Medida (mm), Calibrar, Linha, Retângulo, Círculo, Livre, Área, Ângulo, Texto, Cano de água, Mover / editar, Borracha e, nas fotos, Perspectiva. Em <b>Cor</b> há uma grade de 48 cores.</li>
+      <li>🚪 <b>Portas, janelas e símbolos:</b> Porta, Janela, Registro de água (⋈), Desenho de pedra, Oval e Cifão (sifão de pia, em forma de S). Todos são criados arrastando do ponto inicial até o final. Na porta, arraste no sentido contrário para inverter o lado da abertura. No registro, o centro é onde você começa e a borda é onde solta. Porta, janela, oval e pedra mostram as medidas em mm quando a escala está calibrada.</li>
       <li>📏 <b>Medida:</b> toque e arraste; ao soltar, digite o valor em <b>mm</b> e, se quiser, um <b>nome</b> (ex.: largura da porta). Com a escala calibrada, o valor já vem sugerido (você pode corrigir).</li>
-      <li>🎯 <b>Calibrar:</b> arraste sobre algo de medida conhecida (uma trena, uma porta) e digite o comprimento real em mm. Depois disso, medidas, retângulos, círculos, ovais e áreas saem calculados. Vale a última referência; para recalibrar, faça outra.</li>
+      <li>🎯 <b>Calibrar:</b> arraste sobre algo de medida conhecida (uma trena, uma porta) e digite o comprimento real em mm. Depois disso, medidas, retângulos, círculos, ovais e áreas saem calculados. Vale a última referência; para recalibrar, faça outra. O valor digitado sai exato: medindo a própria referência, o app mostra o mesmo número. Quanto maior o trecho, mais exata a escala.</li>
       <li>▦ <b>Área:</b> toque os cantos um a um e feche tocando no primeiro ponto. Mostra a área em m² e o perímetro em mm (precisa de escala).</li>
+      <li>💧 <b>Cano de água:</b> toque os pontos do trajeto, um a um. Para terminar, toque de novo no último ponto. Digite o diâmetro em mm e, se quiser, um nome (ex.: água fria cozinha). Com escala, o comprimento aparece no croqui e o total de canos sai no relatório.</li>
       <li>∠ <b>Ângulo:</b> toque 3 pontos: uma ponta, o vértice e a outra ponta. O ângulo aparece em graus.</li>
       <li>✋ <b>Mover / editar:</b> arraste um item para movê-lo; toque numa medida, referência ou texto para corrigir o valor.</li>
       <li>🔍 <b>Zoom:</b> use dois dedos para aproximar e arrastar o desenho. Em Ferramentas, <b>Zoom 1×</b> volta ao normal.</li>
@@ -220,9 +223,9 @@ main{max-width:none;margin:0;padding:8px}
       <li>🗑️ O <b>✕</b> na foto (ou <b>Excluir foto</b> no editor) exclui <b>definitivamente</b>.</li>
       <li>📄 <b>Relatório:</b> gera o PDF com pré-visualização; baixe, compartilhe ou imprima.</li>
       <li>🧲 <b>Ímã:</b> ao desenhar, o ponto gruda nas pontas e cantos de itens já existentes.</li>
-      <li>🔵 <b>Alças:</b> em <b>Mover / editar</b>, arraste as bolinhas das pontas para ajustar uma medida, linha, ângulo ou área. Medida em vermelho com ⚠ difere mais de 10% da escala calibrada.</li>
+      <li>🔵 <b>Alças:</b> em <b>Mover / editar</b>, arraste as bolinhas das pontas para ajustar uma medida, linha, ângulo ou área. Medida em vermelho com ⚠ difere mais de 2% da escala calibrada.</li>
       <li>🧭 <b>Perspectiva (só nas fotos):</b> toque os 4 cantos de um retângulo conhecido (porta, chapa), digite largura e altura reais em mm. A foto é corrigida e a escala já fica calibrada.</li>
-      <li>📊 <b>CSV:</b> em Relatório, exporta as medidas de cotas, áreas, ângulos e checklist para planilha. As formas desenhadas (porta, janela etc.) ainda não entram na planilha.</li>
+      <li>📊 <b>CSV:</b> em Relatório, exporta as medidas de cotas, áreas, canos, ângulos e checklist para planilha. As formas desenhadas (porta, janela etc.) ainda não entram na planilha.</li>
       <li>💾 Tudo é salvo automaticamente neste aparelho. Exporte backup de vez em quando (Backup → Exportar todos).</li>
     </ul>
     <details class="bloco"><summary>💾 Backup do registro</summary>
@@ -339,6 +342,9 @@ const fmtMM = m => String(m).replace('.', ',');
 const fmtData = s => /^\d{4}-\d{2}-\d{2}$/.test(s||'') ? s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : (s||'');
 const fmtDeg = g => (Math.round(g*10)/10).toFixed(1).replace('.',',')+'°';
 const fmtArea = mm2 => (mm2/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m²';
+/* números de medida: até 1 casa decimal, sem arredondar cálculo intermediário */
+const fmtNum = x => { const v=Math.round(x*10)/10; return (Number.isInteger(v)?String(v):v.toFixed(1)).replace('.',','); };
+const fmtM = mm => (mm/1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m';
 let toastTimer;
 function toast(msg,ms){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.hidden=true,ms||2600); }
 
@@ -414,18 +420,21 @@ function escalaDe(els,ar){ /* mm por unidade — vem da ÚLTIMA referência (�
 }
 function areaU(p,ar){ let s=0; for(let i=0;i<p.length;i++){ const a=p[i], b=p[(i+1)%p.length]; s+=a.x*ar*b.y-b.x*ar*a.y; } return Math.abs(s)/2; }
 function perU(p,ar){ let s=0; for(let i=0;i<p.length;i++) s+=U(p[i],p[(i+1)%p.length],ar); return s; }
+function lenU(p,ar){ let s=0; for(let i=0;i<p.length-1;i++) s+=U(p[i],p[i+1],ar); return s; } /* polilinha aberta (cano) */
 function grausEm(a,v,b,ar){
   const ux=(a.x-v.x)*ar,uy=a.y-v.y,wx=(b.x-v.x)*ar,wy=b.y-v.y, m=Math.hypot(ux,uy)*Math.hypot(wx,wy);
   return m? Math.acos(Math.max(-1,Math.min(1,(ux*wx+uy*wy)/m)))*180/Math.PI : 0;
 }
 function itensMed(els,ar){
-  const m=escalaDe(els,ar), out=[]; let n=0,a=0,g=0;
+  const m=escalaDe(els,ar), out=[]; let n=0,a=0,g=0,cn=0,tot=0;
   for(const e of els){
-    if(e.tipo==='cota'){ const v=parseFloat(e.mm), dif=m&&v>0&&Math.abs(U(e.a,e.b,ar)*m-v)/v>.1; out.push('M'+(++n)+' — '+(e.nome?e.nome+' — ':'')+fmtMM(e.mm)+' mm'+(dif?' ⚠ difere da escala':'')); }
-    else if(e.tipo==='area'){ const t='A'+(++a)+' — '; out.push(m? t+fmtArea(areaU(e.pontos,ar)*m*m)+' · perímetro '+Math.round(perU(e.pontos,ar)*m)+' mm' : t+'sem escala'); }
+    if(e.tipo==='cota'){ const v=parseFloat(e.mm), dif=m&&v>0&&Math.abs(U(e.a,e.b,ar)*m-v)/v>.02; out.push('M'+(++n)+' — '+(e.nome?e.nome+' — ':'')+fmtMM(e.mm)+' mm'+(dif?' ⚠ difere da escala':'')); }
+    else if(e.tipo==='area'){ const t='A'+(++a)+' — '; out.push(m? t+fmtArea(areaU(e.pontos,ar)*m*m)+' · perímetro '+fmtNum(perU(e.pontos,ar)*m)+' mm' : t+'sem escala'); }
+    else if(e.tipo==='cano'){ const t='C'+(++cn)+' — Ø '+fmtNum(e.mm)+' mm'+(e.nome?' — '+e.nome:''); if(m){ const L=lenU(e.pontos,ar)*m; tot+=L; out.push(t+' — '+fmtM(L)); } else out.push(t+' — sem escala'); }
     else if(e.tipo==='ang') out.push('Ângulo '+(++g)+' — '+fmtDeg(e.deg));
     else if(e.tipo==='ref') out.push('Referência de escala — '+fmtMM(e.mm)+' mm');
   }
+  if(m&&cn) out.push('Total de canos — '+fmtM(tot));
   return out;
 }
 
@@ -458,14 +467,14 @@ function desenhaForma(c,el,P,k,esc){
     c.lineWidth=esp; c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(fx,fy); c.stroke();
     c.lineWidth=Math.max(1,esp*.6); c.setLineDash([5*k,4*k]);
     c.beginPath(); c.arc(a.x,a.y,L,t0,t0+Math.PI/2,false); c.stroke(); c.setLineDash([]);
-    rotulo('Porta'+(tem?' · '+Math.round(mm)+' mm':''),(a.x+b.x)/2-nx*18*k,(a.y+b.y)/2-ny*18*k);
+    rotulo('Porta'+(tem?' · '+fmtNum(mm)+' mm':''),(a.x+b.x)/2-nx*18*k,(a.y+b.y)/2-ny*18*k);
   } else if(el.tipo==='janela'){
     /* caixilho em retângulo com a linha do vidro no meio */
     const t=8*k, ox=nx*t/2, oy=ny*t/2;
     c.lineWidth=Math.max(1,esp*.8); c.beginPath();
     c.moveTo(a.x+ox,a.y+oy); c.lineTo(b.x+ox,b.y+oy); c.lineTo(b.x-ox,b.y-oy); c.lineTo(a.x-ox,a.y-oy); c.closePath(); c.stroke();
     c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke();
-    rotulo('Janela'+(tem?' · '+Math.round(mm)+' mm':''),(a.x+b.x)/2-nx*(t+12*k),(a.y+b.y)/2-ny*(t+12*k));
+    rotulo('Janela'+(tem?' · '+fmtNum(mm)+' mm':''),(a.x+b.x)/2-nx*(t+12*k),(a.y+b.y)/2-ny*(t+12*k));
   } else if(el.tipo==='registro'){
     /* registro de água: ⋈ (dois triângulos pela ponta, no centro) com haste. A = centro, B = borda */
     const s=L, at=(al,ac)=>({x:a.x+ux*al+nx*ac, y:a.y+uy*al+ny*ac});
@@ -473,15 +482,22 @@ function desenhaForma(c,el,P,k,esc){
     tri(at(0,0),at(-s,s/2),at(-s,-s/2)); tri(at(0,0),at(s,s/2),at(s,-s/2));
     const haste=at(0,s*.9); c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(haste.x,haste.y); c.stroke();
   } else if(el.tipo==='sifao'){
-    /* sifão (ramal em U): desce de um lado, faz a curva e sobe do outro */
-    const W=Math.abs(b.x-a.x), r=Math.max(W/2,4*k), mid=(a.x+b.x)/2, top=Math.min(a.y,b.y), fundo=top+Math.max(Math.abs(b.y-a.y),r);
-    c.beginPath(); c.moveTo(mid-r,top); c.lineTo(mid-r,fundo); c.arc(mid,fundo,r,Math.PI,0,true); c.lineTo(mid+r,top); c.stroke();
+    /* cifão (sifão de pia em S, como um "$" deitado no eixo A→B): 20% de cano reto em cada ponta
+       e, no meio, um S de duas meias-voltas de raio R = 15% do comprimento */
+    const Lc=L, y0=Lc*.2, R=Lc*.15, pts=[{x:0,y:0},{x:0,y:y0}];
+    for(let i=0;i<=24;i++){ const f=Math.PI*i/24; pts.push({x:R*Math.sin(f), y:y0+R-R*Math.cos(f)}); }
+    for(let i=0;i<=24;i++){ const f=Math.PI*i/24; pts.push({x:-R*Math.sin(f), y:y0+3*R-R*Math.cos(f)}); }
+    pts.push({x:0,y:Lc});
+    c.beginPath();
+    pts.forEach((q,i)=>{ const x=a.x+nx*q.x+ux*q.y, y=a.y+ny*q.x+uy*q.y; i?c.lineTo(x,y):c.moveTo(x,y); });
+    c.stroke();
+    if(tem) rotulo('Cifão · '+fmtNum(mm)+' mm',(a.x+b.x)/2-nx*(R+14*k),(a.y+b.y)/2-ny*(R+14*k));
   } else if(el.tipo==='oval'){
     /* elipse inscrita no retângulo A–B */
     const cx=(a.x+b.x)/2, cy=(a.y+b.y)/2, rx=Math.max(Math.abs(b.x-a.x)/2,.5), ry=Math.max(Math.abs(b.y-a.y)/2,.5);
     c.beginPath(); c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); c.stroke();
     if(tem){ const lw=Math.abs(el.b.x-el.a.x)*esc.ar*esc.mmU, lh=Math.abs(el.b.y-el.a.y)*esc.mmU;
-      rotulo(Math.round(lw)+' × '+Math.round(lh)+' mm · '+fmtArea(Math.PI*lw*lh/4),cx,cy); }
+      rotulo(fmtNum(lw)+' × '+fmtNum(lh)+' mm · '+fmtArea(Math.PI*lw*lh/4),cx,cy); }
   } else if(el.tipo==='pedra'){
     /* bancada de pedra: retângulo com hachura de 45° */
     const x=Math.min(a.x,b.x), y=Math.min(a.y,b.y), w=Math.abs(b.x-a.x), h=Math.abs(b.y-a.y);
@@ -491,7 +507,7 @@ function desenhaForma(c,el,P,k,esc){
     c.stroke(); c.restore();
     c.lineWidth=esp; c.strokeRect(x,y,w,h);
     if(tem){ const lw=Math.abs(el.b.x-el.a.x)*esc.ar*esc.mmU, lh=Math.abs(el.b.y-el.a.y)*esc.mmU;
-      rotulo(Math.round(lw)+' × '+Math.round(lh)+' mm · '+fmtArea(lw*lh),(a.x+b.x)/2,(a.y+b.y)/2); }
+      rotulo(fmtNum(lw)+' × '+fmtNum(lh)+' mm · '+fmtArea(lw*lh),(a.x+b.x)/2,(a.y+b.y)/2); }
   }
 }
 function desenhaEls(c,els,w,h,k,esc){
@@ -506,7 +522,7 @@ function desenhaEls(c,els,w,h,k,esc){
       const a=P(el.a), b=P(el.b);
       c.strokeStyle=AZUL; c.lineWidth=2*k; seg(a,b);
       const ang=ticks(a,b,8*k);
-      let aviso=false; if(esc&&esc.mmU){ const v=parseFloat(el.mm); aviso=v>0&&Math.abs(U(el.a,el.b,esc.ar)*esc.mmU-v)/v>.1; }
+      let aviso=false; if(esc&&esc.mmU){ const v=parseFloat(el.mm); aviso=v>0&&Math.abs(U(el.a,el.b,esc.ar)*esc.mmU-v)/v>.02; }
       etiqueta(c,(aviso?'⚠ ':'')+(el.nome?el.nome+' · ':'')+fmtMM(el.mm)+' mm',(a.x+b.x)/2+Math.cos(ang)*16*k,(a.y+b.y)/2+Math.sin(ang)*16*k,k,aviso?'#dc2626':AZUL);
     } else if(el.tipo==='ref'){
       const a=P(el.a), b=P(el.b);
@@ -527,13 +543,13 @@ function desenhaEls(c,els,w,h,k,esc){
       c.strokeStyle=el.cor||TINTA; c.lineWidth=(el.esp||2.5)*k;
       c.strokeRect(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.abs(b.x-a.x),Math.abs(b.y-a.y));
       if(esc&&esc.mmU){ const lw=Math.abs(el.b.x-el.a.x)*esc.ar*esc.mmU, lh=Math.abs(el.b.y-el.a.y)*esc.mmU;
-        etiqueta(c,Math.round(lw)+' × '+Math.round(lh)+' mm · '+fmtArea(lw*lh),(a.x+b.x)/2,(a.y+b.y)/2,k*.9,el.cor||TINTA); }
+        etiqueta(c,fmtNum(lw)+' × '+fmtNum(lh)+' mm · '+fmtArea(lw*lh),(a.x+b.x)/2,(a.y+b.y)/2,k*.9,el.cor||TINTA); }
     } else if(el.tipo==='circ'){
       const a=P(el.a), b=P(el.b), r=Math.hypot(b.x-a.x,b.y-a.y);
       c.strokeStyle=el.cor||TINTA; c.lineWidth=(el.esp||2.5)*k;
       c.beginPath(); c.arc(a.x,a.y,r,0,Math.PI*2); c.stroke();
       if(esc&&esc.mmU){ const rm=U(el.a,el.b,esc.ar)*esc.mmU;
-        etiqueta(c,'Ø '+Math.round(rm*2)+' mm · '+fmtArea(Math.PI*rm*rm),a.x,a.y,k*.9,el.cor||TINTA); }
+        etiqueta(c,'Ø '+fmtNum(rm*2)+' mm · '+fmtArea(Math.PI*rm*rm),a.x,a.y,k*.9,el.cor||TINTA); }
     } else if(FORMAS.includes(el.tipo)){
       desenhaForma(c,el,P,k,esc);
     } else if(el.tipo==='area'&&el.pontos&&el.pontos.length>2){
@@ -542,7 +558,7 @@ function desenhaEls(c,els,w,h,k,esc){
       c.fillStyle='rgba(11,87,208,.12)'; c.fill();
       c.strokeStyle=el.cor||TINTA; c.lineWidth=(el.esp||2.5)*k; c.stroke();
       const cx=ps.reduce((s,p)=>s+p.x,0)/ps.length, cy=ps.reduce((s,p)=>s+p.y,0)/ps.length;
-      const txt = esc&&esc.mmU ? fmtArea(areaU(el.pontos,esc.ar)*esc.mmU*esc.mmU)+' · P '+Math.round(perU(el.pontos,esc.ar)*esc.mmU)+' mm' : 'área (sem escala)';
+      const txt = esc&&esc.mmU ? fmtArea(areaU(el.pontos,esc.ar)*esc.mmU*esc.mmU)+' · P '+fmtNum(perU(el.pontos,esc.ar)*esc.mmU)+' mm' : 'área (sem escala)';
       etiqueta(c,txt,cx,cy,k*.9,AZUL);
     } else if(el.tipo==='ang'){
       const A=P(el.a), V=P(el.b), B=P(el.c);
@@ -551,6 +567,20 @@ function desenhaEls(c,els,w,h,k,esc){
       let d=tb-ta; while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI;
       c.strokeStyle=AZUL; c.lineWidth=2*k; c.beginPath(); c.arc(V.x,V.y,22*k,ta,ta+d,d<0); c.stroke();
       etiqueta(c,fmtDeg(el.deg),V.x+Math.cos(ta+d/2)*44*k,V.y+Math.sin(ta+d/2)*44*k,k,AZUL);
+    } else if(el.tipo==='cano'&&el.pontos&&el.pontos.length>1){
+      /* cano de água: linha grossa na cor escolhida, nós nos vértices e Ø + comprimento no maior trecho */
+      const ps=el.pontos.map(P);
+      c.strokeStyle=el.cor||AZUL; c.lineWidth=(el.esp||2.5)*k*1.6;
+      c.beginPath(); ps.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)); c.stroke();
+      c.fillStyle='#fff'; c.strokeStyle=el.cor||AZUL; c.lineWidth=1.5*k;
+      ps.forEach(p=>{ c.beginPath(); c.arc(p.x,p.y,(el.esp||2.5)*k*1.2+1.5*k,0,Math.PI*2); c.fill(); c.stroke(); });
+      let best=0,bl=-1; for(let i=0;i<el.pontos.length-1;i++){ const l=U(el.pontos[i],el.pontos[i+1],esc&&esc.ar?esc.ar:1); if(l>bl){ bl=l; best=i; } }
+      const p0=ps[best], p1=ps[best+1];
+      const txt=(el.nome?el.nome+' · ':'')+'Ø '+fmtNum(el.mm)+' mm'+(esc&&esc.mmU?' · '+fmtM(lenU(el.pontos,esc.ar)*esc.mmU):'');
+      c.font='600 '+(13*k*.9)+'px system-ui,sans-serif';
+      const twc=c.measureText(txt).width;
+      const mxc=Math.min(Math.max((p0.x+p1.x)/2, twc/2+8*k), w-twc/2-8*k);   /* o rótulo nunca sai da área do desenho */
+      etiqueta(c,txt,mxc,(p0.y+p1.y)/2-14*k,k*.9,el.cor||AZUL);
     } else if(el.pontos&&el.pontos.length>1){
       c.strokeStyle=el.cor||TINTA; c.lineWidth=(el.esp||2.5)*k;
       c.beginPath(); const p0=P(el.pontos[0]); c.moveTo(p0.x,p0.y);
@@ -567,9 +597,9 @@ function distSeg(p,a,b,w,h){
   return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
 }
 function distEl(el,p,w,h){
-  if(el.tipo==='cota'||el.tipo==='linha'||el.tipo==='ref'||el.tipo==='porta'||el.tipo==='janela'||el.tipo==='registro') return distSeg(p,el.a,el.b,w,h);
+  if(el.tipo==='cota'||el.tipo==='linha'||el.tipo==='ref'||el.tipo==='porta'||el.tipo==='janela'||el.tipo==='registro'||el.tipo==='sifao') return distSeg(p,el.a,el.b,w,h);
   if(el.tipo==='ang') return Math.min(distSeg(p,el.b,el.a,w,h),distSeg(p,el.b,el.c,w,h));
-  if(el.tipo==='ret'||el.tipo==='pedra'||el.tipo==='oval'||el.tipo==='sifao'){ const A=el.a,B=el.b,c1={x:B.x,y:A.y},c2={x:A.x,y:B.y};
+  if(el.tipo==='ret'||el.tipo==='pedra'||el.tipo==='oval'){ const A=el.a,B=el.b,c1={x:B.x,y:A.y},c2={x:A.x,y:B.y};
     return Math.min(distSeg(p,A,c1,w,h),distSeg(p,c1,B,w,h),distSeg(p,B,c2,w,h),distSeg(p,c2,A,w,h)); }
   if(el.tipo==='circ') return Math.abs(Math.hypot((p.x-el.a.x)*w,(p.y-el.a.y)*h)-Math.hypot((el.b.x-el.a.x)*w,(el.b.y-el.a.y)*h));
   if(el.tipo==='texto'){ const t=el.tam||1; let m=1e9; String(el.txt||'').split('\n').forEach((l,i)=>{ const L=l.length*8*t/w, y=el.p.y-5*t/h+i*18*t/h; m=Math.min(m,distSeg(p,{x:el.p.x,y},{x:el.p.x+L,y},w,h)); }); return m; }
@@ -579,8 +609,14 @@ function distEl(el,p,w,h){
 }
 
 /* ---------- catálogo de ferramentas ---------- */
-const FERR={medida:['📏','Medida (mm)'],calib:['🎯','Calibrar escala'],linha:['➖','Linha reta'],ret:['⬜','Retângulo'],circ:['⭕','Círculo'],livre:['✏️','Livre'],area:['▦','Área'],angulo:['∠','Ângulo'],texto:['🔤','Texto'],porta:['🚪','Porta'],janela:['🪟','Janela'],registro:['⋈','Registro de água'],pedra:['▨','Desenho de pedra'],oval:['⬭','Oval'],sifao:['∪','Sifão'],mover:['✋','Mover / editar'],borracha:['🧽','Borracha'],retificar:['🧭','Perspectiva']};
-const CORES=['#111827','#0b57d0','#dc2626','#16a34a','#f59e0b','#7c3aed'];
+const FERR={medida:['📏','Medida (mm)'],calib:['🎯','Calibrar escala'],linha:['➖','Linha reta'],ret:['⬜','Retângulo'],circ:['⭕','Círculo'],livre:['✏️','Livre'],area:['▦','Área'],angulo:['∠','Ângulo'],texto:['🔤','Texto'],porta:['🚪','Porta'],janela:['🪟','Janela'],registro:['⋈','Registro de água'],pedra:['▨','Desenho de pedra'],oval:['⬭','Oval'],sifao:['🚰','Cifão (sifão de pia)'],cano:['💧','Cano de água'],mover:['✋','Mover / editar'],borracha:['🧽','Borracha'],retificar:['🧭','Perspectiva']};
+/* grade de cores: 6 linhas de 8 (neutras, azuis = água fria, vermelhos = água quente, verdes, terra/amarelos, roxos/rosas) */
+const CORES=['#000000','#111827','#374151','#6b7280','#9ca3af','#d1d5db','#f3f4f6','#ffffff',
+  '#1e3a8a','#1d4ed8','#0b57d0','#2563eb','#3b82f6','#0ea5e9','#06b6d4','#0891b2',
+  '#7f1d1d','#b91c1c','#dc2626','#ef4444','#f97316','#ea580c','#f87171','#c2410c',
+  '#064e3b','#15803d','#16a34a','#22c55e','#84cc16','#65a30d','#10b981','#4ade80',
+  '#78350f','#92400e','#a16207','#ca8a04','#eab308','#f59e0b','#facc15','#fde68a',
+  '#4c1d95','#6d28d9','#7c3aed','#8b5cf6','#be185d','#db2777','#ec4899','#f9a8d4'];
 const ESPS=[1.5,2.5,4,6];
 function rotuloFerr(P){ const f=FERR[P.ferr]; P.btn.textContent='🛠️ '+f[0]+' '+f[1]; }
 
@@ -592,7 +628,7 @@ function aplicarMov(el,b,dx,dy){
 }
 const ptsDe=el=>{ const r=[]; if(el.tipo==='texto'||el.tipo==='livre') return r; ['a','b','c'].forEach(k=>{ if(el[k]) r.push({k,q:el[k]}); }); (el.pontos||[]).forEach((q,i)=>r.push({k:'pontos',i,q})); return r; };
 const FORMAS=['porta','janela','registro','pedra','oval','sifao'];
-const MAGN=['medida','calib','linha','ret','circ','angulo','area',...FORMAS];
+const MAGN=['medida','calib','linha','ret','circ','angulo','area','cano',...FORMAS];
 const DRAG=['medida','calib','linha','ret','circ',...FORMAS];
 function criarPrancha(o){
   const cv=o.canvas, c=cv.getContext('2d'), lupa=o.lupa, lc=o.lupaCanvas.getContext('2d');
@@ -600,7 +636,7 @@ function criarPrancha(o){
   const ptrs=new Map(); let gest=null;
   const lim=v=>Math.min(1,Math.max(0,v));
   const clone=x=>JSON.parse(JSON.stringify(x));
-  P.ar=()=>P.h?P.w/P.h:1;
+  P.ar=()=>(o.ar?o.ar():(P.h?P.w/P.h:1));
   P.escala=()=>escalaDe(o.els(),P.ar());
 
   /* histórico: add / del / mod (mover ou editar) */
@@ -661,7 +697,9 @@ function criarPrancha(o){
       P.seq.forEach((q,i)=>{ const x=q.x*P.w,y=q.y*P.h; i?c.lineTo(x,y):c.moveTo(x,y); }); c.stroke(); c.setLineDash([]);
       P.seq.forEach(q=>{ c.beginPath(); c.arc(q.x*P.w,q.y*P.h,4/P.z,0,7); c.fill(); }); c.restore();
     }
-    if(previa){
+    if(previa&&FORMAS.includes(previa.tipo)){
+      desenhaForma(c,{tipo:previa.tipo,a:previa.a,b:previa.b,cor:P.cor,esp:P.esp},q=>({x:q.x*P.w,y:q.y*P.h}),1/P.z,null);
+    } else if(previa){
       const m=previa.tipo==='medida'||previa.tipo==='calib', ax=previa.a.x*P.w, ay=previa.a.y*P.h, bx=previa.b.x*P.w, by=previa.b.y*P.h;
       c.save(); c.setLineDash([6/P.z,5/P.z]); c.strokeStyle=previa.tipo==='calib'?VERDE:(m?AZUL:P.cor); c.lineWidth=(m?2:P.esp)/P.z; c.lineCap='round';
       if(previa.tipo==='ret'||previa.tipo==='pedra') c.strokeRect(Math.min(ax,bx),Math.min(ay,by),Math.abs(bx-ax),Math.abs(by-ay));
@@ -758,7 +796,7 @@ function criarPrancha(o){
       c.stroke();
     } else if(DRAG.includes(P.ferr)){
       P.redesenhar({tipo:P.ferr,a:P.arr.ini,b:P.arr.atual});
-    } else if((P.ferr==='angulo'||P.ferr==='area'||P.ferr==='retificar')&&P.seq.length){
+    } else if((P.ferr==='angulo'||P.ferr==='area'||P.ferr==='retificar'||P.ferr==='cano')&&P.seq.length){
       P.redesenhar({tipo:'linha',a:P.seq[P.seq.length-1],b:P.arr.atual});
     } else if(P.ferr==='mover'&&P.sel){
       if(P.sel.h){ const h=P.sel.h, q=P.arr.atual, el=P.sel.el; if(h.k==='pontos') el.pontos[h.i]={x:q.x,y:q.y}; else el[h.k]={x:q.x,y:q.y}; if(el.tipo==='ang') el.deg=grausEm(el.a,el.b,el.c,P.ar()); }
@@ -776,8 +814,8 @@ function criarPrancha(o){
     const longe=dist>10/P.z;
     if(P.ferr==='medida'||P.ferr==='calib'){
       if(!longe) P.redesenhar();
-      else if(P.ferr==='calib') pedirValor('calib',{a,b},P);
-      else { const m=P.escala(); pedirValor('medida',{a,b},P,m?Math.round(U(a,b,P.ar())*m):null); }
+      else if(P.ferr==='calib'){ if(dist*P.z<100) toast('Referência curta: quanto maior o trecho, mais exata a escala.',4500); pedirValor('calib',{a,b},P); }
+      else { const m=P.escala(); pedirValor('medida',{a,b},P,m?Math.round(U(a,b,P.ar())*m*10)/10:null); }
     } else if(P.ferr==='linha'||P.ferr==='ret'||P.ferr==='circ'||FORMAS.includes(P.ferr)){
       if(longe) P.add({id:uid(),tipo:P.ferr,a,b,cor:P.cor,esp:P.esp});
       P.redesenhar();
@@ -803,6 +841,12 @@ function criarPrancha(o){
       P.seq.push(b);
       if(P.seq.length===4){ const q=P.seq; P.seq=[]; pedirValor('retif',{q},P); }
       else toast('Toque o canto '+(P.seq.length+1)+' de 4: '+['superior esquerdo','superior direito','inferior direito','inferior esquerdo'][P.seq.length]+'.');
+      P.redesenhar();
+    } else if(P.ferr==='cano'){
+      const ult=P.seq[P.seq.length-1];
+      const perto=!!ult && Math.hypot((b.x-ult.x)*P.w,(b.y-ult.y)*P.h)<24/P.z;
+      if(perto){ if(P.seq.length>=2){ const pts=P.seq; P.seq=[]; pedirValor('cano',{pontos:pts},P,25); } }
+      else { P.seq.push(b); if(P.seq.length===1) toast('Toque os próximos pontos. Para terminar, toque de novo no último ponto.',4500); }
       P.redesenhar();
     } else if(P.ferr==='texto'){
       pedirValor('texto',{p:a},P); P.redesenhar();
@@ -836,7 +880,7 @@ function criarPrancha(o){
 /* ---------- croqui ---------- */
 const palco=$('palco');
 const pCroqui=criarPrancha({
-  canvas:$('tela'), palco:palco, lupa:$('lupa'), lupaCanvas:$('lupaTela'),
+  canvas:$('tela'), palco:palco, lupa:$('lupa'), lupaCanvas:$('lupaTela'), ar:()=>(estado.ar||1),
   els:()=>estado.elementos,
   fundo:(c,w,h)=>{
     c.fillStyle='#fff'; c.fillRect(0,0,w,h);
@@ -890,7 +934,8 @@ function marcarFerr(){
   document.querySelectorAll('#gEsps [data-esp]').forEach(b=>b.classList.toggle('ativo',parseFloat(b.dataset.esp)===pAlvo.esp));
   $('btnOrto').classList.toggle('ativo',!!pAlvo.orto);
   $('btnZoom1').textContent='🔍 Zoom 1× (agora '+pAlvo.z.toFixed(1).replace('.',',')+'×)';
-  $('escInfo').textContent = pAlvo.escala() ? '🎯 Escala calibrada — medidas, retângulos, círculos e áreas saem em mm.' : '🎯 Sem escala — use Calibrar sobre algo de medida conhecida.';
+  { const ref=[...pAlvo.els()].reverse().find(e=>e.tipo==='ref');
+  $('escInfo').textContent = pAlvo.escala() ? '🎯 Escala calibrada pela referência de '+fmtMM(ref.mm)+' mm. Medidas, retângulos, círculos, áreas e canos saem em mm.' : '🎯 Sem escala — use Calibrar sobre algo de medida conhecida.'; }
 }
 function abrirFerr(P){ pAlvo=P; const rb=document.querySelector('#gFer [data-pick="retificar"]'); if(rb) rb.hidden=(P!==pFoto); marcarFerr(); $('modalFerr').hidden=false; }
 function fecharFerr(){ $('modalFerr').hidden=true; pAlvo=null; }
@@ -926,16 +971,16 @@ $('btnLimpar').addEventListener('click',()=>{
 
 /* ---------- modal medir/texto — medida SEMPRE digitada em mm ---------- */
 let pedido=null;
-const NUM=['medida','editarMedida','calib','editarCalib','retif'];
+const NUM=['medida','editarMedida','calib','editarCalib','retif','cano'];
 function pedirValor(tipo,geom,alvo,valor,nome){
   pedido={tipo,geom,alvo};
   const med=NUM.includes(tipo);
   $('mvTitulo').textContent = tipo==='medida'&&valor!=null ? 'Medida (mm) · sugerida pela escala'
-    : {medida:'Digite a medida (mm)',editarMedida:'Editar medida (mm)',calib:'Comprimento real deste trecho (mm)',editarCalib:'Editar referência (mm)',texto:'Digite o texto',editarTexto:'Editar texto',retif:'Retângulo conhecido: largura real (mm)'}[tipo];
+    : {cano:'Diâmetro do cano (mm)',medida:'Digite a medida (mm)',editarMedida:'Editar medida (mm)',calib:'Comprimento real deste trecho (mm)',editarCalib:'Editar referência (mm)',texto:'Digite o texto',editarTexto:'Editar texto',retif:'Retângulo conhecido: largura real (mm)'}[tipo];
   const c=$('mvCampo');
   c.value = valor!=null ? (med?String(valor).replace('.',','):valor) : '';
   c.setAttribute('inputmode', med ? 'decimal' : 'text');
-  const comNome=(tipo==='medida'||tipo==='editarMedida'||tipo==='retif'); const ehTxt=(tipo==='texto'||tipo==='editarTexto'); $('mvTam').hidden=!ehTxt; if(ehTxt) $('mvTam').value=String((geom&&geom.el&&geom.el.tam)||1); c.rows=ehTxt?3:1; $('mvNome').placeholder=tipo==='retif'?'Altura real (mm)':'Nome (opcional) — ex.: largura da porta';
+  const comNome=(tipo==='medida'||tipo==='editarMedida'||tipo==='retif'||tipo==='cano'); const ehTxt=(tipo==='texto'||tipo==='editarTexto'); $('mvTam').hidden=!ehTxt; if(ehTxt) $('mvTam').value=String((geom&&geom.el&&geom.el.tam)||1); c.rows=ehTxt?3:1; $('mvNome').placeholder=tipo==='retif'?'Altura real (mm)':tipo==='cano'?'Nome (opcional) — ex.: água fria cozinha':'Nome (opcional) — ex.: largura da porta';
   $('mvNome').hidden=!comNome; $('mvNome').value=nome||'';
   $('modalValor').hidden=false;
   setTimeout(()=>{ c.focus(); if(valor!=null) c.select(); },60);
@@ -962,6 +1007,9 @@ function confirmarValor(){
   } else if(t==='calib'){
     alvo.add({id:uid(),tipo:'ref',a:pedido.geom.a,b:pedido.geom.b,mm:n});
     toast('Escala calibrada. Agora as medidas vêm sugeridas.');
+  } else if(t==='cano'){
+    const el={id:uid(),tipo:'cano',pontos:pedido.geom.pontos,mm:n,cor:alvo.cor,esp:alvo.esp}; if(nome) el.nome=nome;
+    alvo.add(el);
   } else if(t==='texto'){
     alvo.add({id:uid(),tipo:'texto',p:pedido.geom.p,txt:v,cor:alvo.cor,tam:parseFloat($('mvTam').value)||1});
   } else {
@@ -1037,7 +1085,7 @@ $('inpCameraNativa').addEventListener('change',e=>{ importarArquivos(e.target.fi
 let edId=null, edImg=null;
 const fotoAtual=()=>estado.fotos.find(f=>f.id===edId);
 const pFoto=criarPrancha({
-  canvas:$('telaF'), palco:$('palcoF'), lupa:$('lupaF'), lupaCanvas:$('lupaTelaF'),
+  canvas:$('telaF'), palco:$('palcoF'), lupa:$('lupaF'), lupaCanvas:$('lupaTelaF'), ar:()=>(edImg?edImg.naturalWidth/edImg.naturalHeight:1),
   els:()=>{ const f=fotoAtual(); if(!f) return []; if(!f.elementos) f.elementos=[]; return f.elementos; },
   fundo:(c,w,h)=>{ c.fillStyle='#fff'; c.fillRect(0,0,w,h); if(edImg) c.drawImage(edImg,0,0,w,h); }
 });
@@ -1525,12 +1573,13 @@ $('btnExportarTodos').addEventListener('click',async()=>{
 });
 $('btnCSV').addEventListener('click',async()=>{
   const L=[['Origem','Item','Nome','Valor','Unidade']];
-  const add=(orig,els,ar)=>{ const m=escalaDe(els,ar); let n=0,a=0,g=0;
+  const add=(orig,els,ar)=>{ const m=escalaDe(els,ar); let n=0,a=0,g=0,cn=0;
     els.forEach(e=>{
       if(e.tipo==='cota') L.push([orig,'M'+(++n),e.nome||'',fmtMM(e.mm),'mm']);
       else if(e.tipo==='ref') L.push([orig,'Referência','',fmtMM(e.mm),'mm']);
       else if(e.tipo==='ang') L.push([orig,'Ângulo '+(++g),'',fmtMM(Math.round(e.deg*10)/10),'graus']);
-      else if(e.tipo==='area'&&m){ a++; L.push([orig,'A'+a+' área','',fmtMM(+(areaU(e.pontos,ar)*m*m/1e6).toFixed(3)),'m²']); L.push([orig,'A'+a+' perímetro','',String(Math.round(perU(e.pontos,ar)*m)),'mm']); }
+      else if(e.tipo==='cano'){ cn++; L.push([orig,'Cano '+cn+' (Ø '+fmtNum(e.mm)+' mm)',e.nome||'',m?(lenU(e.pontos,ar)*m/1000).toFixed(2).replace('.',','):'','m']); }
+      else if(e.tipo==='area'&&m){ a++; L.push([orig,'A'+a+' área','',fmtMM(+(areaU(e.pontos,ar)*m*m/1e6).toFixed(3)),'m²']); L.push([orig,'A'+a+' perímetro','',fmtNum(perU(e.pontos,ar)*m),'mm']); }
     }); };
   add('Croqui',estado.elementos,estado.ar||1);
  (estado.lista||[]).forEach(i=>{ if(i.nome) L.push(['Checklist','',i.nome,i.mm?fmtMM(i.mm):'','mm']); });
@@ -1545,7 +1594,7 @@ $('btnCSV').addEventListener('click',async()=>{
 
 /* sanitização: só entra o que tem formato conhecido; ids novos; fotos só se forem imagens reais */
 const COR_OK=/^#[0-9a-fA-F]{6}$/, IMG_OK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/;
-const TIPOS_OK=['cota','texto','linha','ret','circ','livre','ref','area','ang',...FORMAS];
+const TIPOS_OK=['cota','texto','linha','ret','circ','livre','ref','area','ang','cano',...FORMAS];
 const num=(v,d=0)=>Number.isFinite(+v)?+v:d, nrm=v=>Math.min(1,Math.max(0,num(v)));
 const pt=p=>({x:nrm(p&&p.x),y:nrm(p&&p.y)});
 function sanEl(e){
@@ -1557,12 +1606,12 @@ function sanEl(e){
   if(e.esp!=null) o.esp=Math.min(12,Math.max(.5,num(e.esp,2.5)));
   if(['cota','linha','ret','circ','ref','ang',...FORMAS].includes(t)){ o.a=pt(e.a); o.b=pt(e.b); }
   if(t==='ang'){ o.c=pt(e.c); o.deg=Math.min(360,Math.max(0,num(e.deg))); }
-  if(t==='cota'||t==='ref'){
+  if(t==='cota'||t==='ref'||t==='cano'){
     const m=String(e.mm).replace(',','.'); if(!/^\d+(\.\d+)?$/.test(m)||parseFloat(m)<=0) return null;
-    o.mm=m; if(t==='cota'&&e.nome) o.nome=String(e.nome).slice(0,80);
+    o.mm=m; if((t==='cota'||t==='cano')&&e.nome) o.nome=String(e.nome).slice(0,80);
   }
   if(t==='texto'){ o.p=pt(e.p); o.txt=String(e.txt==null?'':e.txt).slice(0,600); o.tam=Math.min(4,Math.max(.5,num(e.tam,1))); }
-  if(t==='livre'||t==='area'){
+  if(t==='livre'||t==='area'||t==='cano'){
     if(!Array.isArray(e.pontos)||e.pontos.length<(t==='area'?3:2)) return null;
     o.pontos=e.pontos.slice(0,5000).map(pt);
   }
