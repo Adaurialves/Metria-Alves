@@ -107,27 +107,10 @@ main{max-width:none;margin:0;padding:8px}
  #relatorio img{display:block;width:100%;break-after:page}
  #relatorio img:last-child{break-after:auto}
 }
-/* ativação por chave */
-#ativacao{position:fixed;inset:0;z-index:9999;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px}
-#ativacao[hidden]{display:none}
-.cartao-ativ{background:#fff;color:#0f172a;border-radius:14px;padding:24px;max-width:380px;width:100%}
-.cartao-ativ h2{margin:0 0 8px;font-size:20px}
-.cartao-ativ p{margin:6px 0;font-size:14px}
-.cartao-ativ input{width:100%;font-size:18px;padding:12px;letter-spacing:1px;text-transform:uppercase;border:1px solid #cbd5e1;border-radius:8px;margin:10px 0;box-sizing:border-box}
 .cartao-ativ button{width:100%;padding:12px;font-size:16px}
 </style>
 </head>
 <body>
-<div id="ativacao" hidden>
-  <div class="cartao-ativ">
-    <h2>📐 Ativar METRIA</h2>
-    <p>Digite a chave de ativação que você recebeu na compra. Basta fazer isso uma vez neste aparelho.</p>
-    <input id="chaveAtiv" placeholder="METRIA-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
-    <button id="btnAtivar" class="fer destaque">Ativar</button>
-    <p id="msgAtiv" role="alert"></p>
-  </div>
-</div>
-
 <header class="topo">
   <div class="marca" id="marcaBtn" role="button" tabindex="0" title="Trocar de projeto">📐 METRIA<span class="sub" id="subMarca">registro técnico de campo</span></div>
   <span id="saveStatus" class="save">salvo ✓</span>
@@ -242,7 +225,6 @@ main{max-width:none;margin:0;padding:8px}
       <li>📊 <b>CSV:</b> em Relatório, exporta as medidas de cotas, áreas, ângulos e checklist para planilha. As formas desenhadas (porta, janela etc.) ainda não entram na planilha.</li>
       <li>💾 Tudo é salvo automaticamente neste aparelho. Exporte backup de vez em quando (Backup → Exportar todos).</li>
     </ul>
-    <p class="dica" id="licStatus"></p>
     <details class="bloco"><summary>💾 Backup do registro</summary>
       <div class="toolbar" style="margin-top:10px">
         <button class="fer" id="btnExportar">⬇️ Exportar (.json)</button>
@@ -1662,101 +1644,7 @@ async function lembreteBackup(){
   const dias=Math.floor((Date.now()-b)/864e5);
   if(dias>=7&&indice.length) setTimeout(()=>toast('💾 Faz '+dias+' dias sem backup. Vá em Ajuda → Backup e exporte.',6000),1500);
 }
-/* ---------- licença: 1 chave = 1 aparelho (confirmada no servidor) ---------- */
-/* O servidor (worker.js) decide se a chave vale. O app guarda só a chave, o código deste
-   aparelho e a data da última confirmação. Sem internet, a licença vale por 30 dias. */
-const ATIVACAO_URL = 'https://winter-pond-fbfe.dau-alves19.workers.dev'; /* servidor de licenças (Cloudflare) */
-const LIC_KEY = 'metria_lic', DEV_KEY = 'metria_dev';
-const DIAS_SEM_CONEXAO = 30;
-const normChave = s => String(s==null?'':s).trim().toUpperCase();
-function aparelhoId(){
-  try{
-    let id=localStorage.getItem(DEV_KEY);
-    if(!id){
-      id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
-      localStorage.setItem(DEV_KEY,id);
-    }
-    return id;
-  }catch(e){ return 'sem-armazenamento'; }
-}
-function licLer(){ try{ return JSON.parse(localStorage.getItem(LIC_KEY)||'null'); }catch(e){ return null; } }
-function licSalvar(l){ try{ localStorage.setItem(LIC_KEY,JSON.stringify(l)); }catch(e){} }
-function licApagar(){ try{ localStorage.removeItem(LIC_KEY); }catch(e){} }
-async function chamarServidor(rota,corpo){
-  /* {ok,motivo,status}; {rede:true} se não houver conexão, o servidor não responder ou der erro */
-  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),8000);
-  let resp;
-  try{ resp=await fetch(ATIVACAO_URL+rota,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal}); }
-  catch(e){ clearTimeout(t); return {rede:true}; }
-  clearTimeout(t);
-  if(resp.status>=500) return {rede:true};
-  let j={}; try{ j=await resp.json(); }catch(e){}
-  return {ok:resp.ok&&!!j.ok, motivo:j.motivo||'', status:resp.status};
-}
-async function ativarChave(digitada){
-  const chave=normChave(digitada);
-  if(!chave) return {ok:false,motivo:'Digite a chave.'};
-  if(ATIVACAO_URL.includes('SEU-SERVICO')) return {ok:false,motivo:'Servidor de licença ainda não configurado.'};
-  const dispositivo=aparelhoId();
-  const r=await chamarServidor('/ativar',{chave,dispositivo});
-  if(r.rede) return {ok:false,motivo:'Sem conexão. Conecte-se à internet para ativar o METRIA.'};
-  if(!r.ok) return {ok:false,motivo:r.motivo||'Não foi possível ativar.'};
-  const agora=Date.now();
-  licSalvar({chave,dispositivo,ativadaEm:agora,verificadoEm:agora});
-  return {ok:true};
-}
-async function confirmarLicenca(lic){
-  /* 'ok' | 'invalida' | 'offline' */
-  const r=await chamarServidor('/verificar',{chave:lic.chave,dispositivo:aparelhoId()});  /* sempre o código DESTE aparelho */
-  if(r.rede) return 'offline';
-  if(!r.ok) return 'invalida';
-  lic.verificadoEm=Date.now(); licSalvar(lic);
-  return 'ok';
-}
-const MSG_INVALIDA='Esta chave não vale mais neste aparelho. Fale com o suporte.';
-let appAberto=false;
-function liberarApp(){
-  $('ativacao').hidden=true;
-  mostrarStatusLicenca();
-  if(appAberto) return;
-  appAberto=true; iniciar().then(lembreteBackup);
-}
-function mostrarStatusLicenca(){
-  const el=$('licStatus'); if(!el) return;
-  const l=licLer();
-  el.textContent=(l&&l.ativadaEm)
-    ? '🔑 Licença ativada neste aparelho em '+fmtHora(l.ativadaEm)+'. Última confirmação: '+fmtHora(l.verificadoEm)+'. Sem internet, o app funciona por até '+DIAS_SEM_CONEXAO+' dias.'
-    : '🔑 Licença não ativada neste aparelho.';
-}
-function mostrarAtivacao(motivo){
-  $('ativacao').hidden=false;
-  const inp=$('chaveAtiv'), msg=$('msgAtiv');
-  msg.textContent=motivo||'';
-  const tentar=async()=>{
-    msg.textContent='Confirmando a chave…';
-    const r=await ativarChave(inp.value);
-    if(!r.ok){ msg.textContent=r.motivo; return; }
-    liberarApp();
-  };
-  $('btnAtivar').onclick=tentar;
-  inp.onkeydown=e=>{ if(e.key==='Enter') tentar(); };
-  setTimeout(()=>inp.focus(),50);
-}
-async function confirmarEmSegundoPlano(lic){
-  const st=await confirmarLicenca(lic);
-  if(st==='invalida'){ licApagar(); mostrarAtivacao(MSG_INVALIDA); }
-  else if(st==='ok') mostrarStatusLicenca();
-}
-(async()=>{
-  const lic=licLer();
-  if(!lic||!lic.chave){ mostrarAtivacao(); return; }
-  const dias=(Date.now()-(lic.verificadoEm||0))/864e5;
-  if(dias<DIAS_SEM_CONEXAO){ liberarApp(); confirmarEmSegundoPlano(lic); return; }
-  const st=await confirmarLicenca(lic);
-  if(st==='ok') liberarApp();
-  else if(st==='invalida'){ licApagar(); mostrarAtivacao(MSG_INVALIDA); }
-  else mostrarAtivacao('Conecte-se à internet para confirmar a licença.');
-})();
+iniciar().then(lembreteBackup);
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const tinhaSW=!!navigator.serviceWorker.controller; let recarregando=false;
